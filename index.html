@@ -1,121 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="A fun, free learning website for children to learn the English alphabet and numbers from 1 to 100.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free bilingual English and Urdu learning playground for children.">
 <title>Little Stars Learning</title>
 <style>
-:root{--ink:#24324a;--pink:#ff7ca8;--blue:#65b9f4;--yellow:#ffd45e;--green:#75d6ad;--purple:#a995f5;--paper:#fffdf8}
-*{box-sizing:border-box}body{margin:0;font-family: "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f8ff 55%,#f4fff7);min-height:100vh}
-header{padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:1.5rem;font-weight:900;color:#6353b5}.logo span{font-size:1.8rem}
-nav{display:flex;gap:8px;flex-wrap:wrap}button,.tab{border:0;border-radius:15px;padding:12px 17px;font-weight:800;font-size:1rem;cursor:pointer;transition:.18s}
-button:hover,.tab:hover{transform:translateY(-2px);filter:brightness(.98)}
-nav button{background:white;color:var(--ink);box-shadow:0 4px 14px #34446614}
-nav button.active{background:#6353b5;color:white}
-main{max-width:1100px;margin:auto;padding:10px 20px 55px}
-.hero{text-align:center;padding:30px 15px 24px}.hero .sparkle{font-size:2.2rem}
-h1{font-size:clamp(2rem,5vw,3.6rem);margin:10px 0;color:#51449c}
-.hero p{font-size:1.15rem;color:#617087;margin:8px auto 20px;max-width:650px}
-.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.pills span{background:#fff;border-radius:99px;padding:8px 14px;font-weight:800;box-shadow:0 3px 12px #34446610}
-.panel{background:#ffffffd9;border:2px solid white;border-radius:28px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #34446612;margin:14px 0}
-.section-head{text-align:center;margin-bottom:22px}.section-head h2{font-size:2rem;margin:0 0 7px}.section-head p{color:#718096;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}
-.tile{min-height:130px;background:#fff;border:2px solid #edf0f7;border-radius:20px;padding:13px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--ink)}
-.tile:hover,.tile:focus{border-color:var(--purple);box-shadow:0 5px 16px #8b7ce833;outline:none}
-.letter{font-size:2.6rem;font-weight:1000;line-height:1;color:#6353b5}.word{font-size:1rem;font-weight:800}.emoji{font-size:1.7rem}
-.number-tile{min-height:76px;font-size:1.7rem;font-weight:900;background:#fff;border:2px solid #edf0f7;border-radius:17px;color:#397bb1;cursor:pointer}
-.number-tile:hover{background:#eaf6ff;border-color:var(--blue)}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.feature-card{border-radius:23px;padding:23px;color:#24324a;min-height:180px}.feature-card:first-child{background:#fff0f5}.feature-card:last-child{background:#eaf6ff}
-.feature-card h3{font-size:1.35rem;margin:0 0 8px}.feature-card p{line-height:1.5}.feature-card button{background:#fff;color:#51449c}
-.learn-display{text-align:center;background:#fff;border-radius:24px;padding:22px;margin:18px auto;max-width:500px;border:2px dashed #d9d4f5}
-.big{font-size:5rem;font-weight:1000;color:#6353b5;line-height:1.1}.big-word{font-size:1.5rem;font-weight:900;margin:8px}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.primary{background:#6353b5;color:#fff}.secondary{background:#eaf3ff;color:#356d9d}.success{background:#e4f8ed;color:#287a55}
-.quiz-box{text-align:center;max-width:650px;margin:auto}.question{font-size:2.4rem;font-weight:1000;margin:20px}.answers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.answers button{background:#f0edff;color:#51449c;min-width:90px;font-size:1.4rem}.feedback{font-size:1.15rem;font-weight:900;min-height:30px;margin-top:15px}
-footer{text-align:center;color:#7a8799;padding:20px;font-size:.9rem}
-.hidden{display:none!important}
-@media(max-width:650px){header{justify-content:center}nav{justify-content:center}.feature{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}.tile{min-height:115px}}
+:root{--ink:#26334b;--purple:#6654b8;--pink:#fff0f5;--blue:#edf7ff;--yellow:#fff8df;--green:#edfff3;--line:#e8ecf4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff5f8,#f0f8ff 58%,#f2fff7);font-family:Arial,"Trebuchet MS",sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);padding:13px 3%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px #25324a0c}
+.logo{font-size:1.45rem;font-weight:900;color:var(--purple)}nav{display:flex;gap:6px;flex-wrap:wrap}button{border:0;border-radius:13px;padding:10px 13px;font-weight:800;cursor:pointer;color:var(--ink);background:white;transition:.15s}button:hover{transform:translateY(-2px);filter:brightness(.98)}nav button{box-shadow:0 2px 9px #26334a12}nav button.active,.primary{background:var(--purple);color:white}.lang{background:#fff2c9;color:#705900}
+main{max-width:1150px;margin:auto;padding:18px 18px 45px}.page{display:none}.page.active{display:block}.hero{text-align:center;padding:25px 10px}.hero .icons{font-size:2.3rem}.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);color:#51449c;margin:8px}.hero p{color:#66748a;font-size:1.1rem;max-width:720px;margin:10px auto 18px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.pill{background:white;border-radius:30px;padding:8px 13px;font-weight:800;box-shadow:0 2px 9px #26334a10}
+.panel{background:#ffffffdf;border:2px solid white;border-radius:25px;padding:clamp(16px,3vw,28px);margin:14px 0;box-shadow:0 9px 28px #34446612}.head{text-align:center;margin-bottom:19px}.head h2{margin:0 0 7px;font-size:2rem}.head p{margin:0;color:#718096}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{border-radius:21px;padding:19px;min-height:155px}.card h3{margin:0 0 8px}.card p{line-height:1.45}.card button{background:white;color:var(--purple)}.pink{background:var(--pink)}.blue{background:var(--blue)}.yellow{background:var(--yellow)}.green{background:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}.tile{border:2px solid var(--line);border-radius:17px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:white;padding:9px 5px}.tile:hover{border-color:#a995f5;box-shadow:0 4px 13px #8b7ce833}.emoji{font-size:1.9rem}.big{font-size:3.8rem;font-weight:1000;color:var(--purple);line-height:1.1}.word{font-weight:900}.urdu{font-size:.85rem;color:#7b8495}.display{max-width:510px;margin:0 auto 18px;background:white;border:2px dashed #d9d4f5;border-radius:21px;padding:18px;text-align:center}.display .word{font-size:1.4rem;margin:7px}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:7px}.num{background:white;border:2px solid var(--line);border-radius:12px;padding:11px 3px;color:#397bb1;font-size:1.2rem;font-weight:900}.num:hover{background:#eaf6ff}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.secondary{background:#eaf3ff;color:#356d9d}.good{background:#e5f8ec;color:#287a55}
+.quiz{text-align:center;max-width:680px;margin:auto}.question{font-size:1.7rem;font-weight:900;margin:20px 0}.answers{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.answers button{background:#f0edff;color:#51449c;min-width:90px;font-size:1.15rem}.feedback{min-height:30px;font-weight:900;margin:13px}.score{font-weight:900;color:var(--purple)}
+canvas{width:100%;height:180px;border:2px dashed #c9c1ef;border-radius:16px;background:white;touch-action:none}.trace{text-align:center}.trace .big{font-size:4rem}
+footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center}nav button{font-size:.83rem;padding:8px 10px}.grid{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo"><span>🌟</span> Little Stars</div>
-  <nav aria-label="Main navigation">
-    <button class="active" data-page="home">Home</button>
-    <button data-page="alphabet">A–Z Alphabet</button>
-    <button data-page="numbers">1–100 Numbers</button>
-    <button data-page="quiz">Quiz Game</button>
-  </nav>
-</header>
+<header><div class="logo">🌟 Little Stars</div><nav id="nav">
+<button class="active" data-page="home">Home</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
+</nav><button class="lang" id="langBtn">اردو</button></header>
 <main>
-<section id="home" class="page">
-  <div class="hero">
-    <div class="sparkle">🎈 🧸 🎨</div>
-    <h1>Learning is Fun!</h1>
-    <p>Welcome, little learner! Let's discover letters, count numbers and play fun learning games.</p>
-    <div class="pills"><span>🔤 Learn A–Z</span><span>🔢 Count 1–100</span><span>🔊 Hear the sounds</span></div>
-  </div>
-  <div class="feature">
-    <div class="feature-card"><h3>🔤 Alphabet Adventure</h3><p>Meet all 26 letters and learn a new word for every letter.</p><button onclick="showPage('alphabet')">Start learning →</button></div>
-    <div class="feature-card"><h3>🔢 Number World</h3><p>Explore numbers from 1 to 100 and hear how to say them.</p><button onclick="showPage('numbers')">Start counting →</button></div>
-  </div>
-</section>
-
-<section id="alphabet" class="page hidden">
-  <div class="panel">
-    <div class="section-head"><h2>🔤 Learn the Alphabet</h2><p>Tap any letter to see its word and hear it spoken.</p></div>
-    <div class="learn-display" id="letterDisplay"><div class="big">A a</div><div class="emoji">🍎</div><div class="big-word">Apple</div><button class="primary" onclick="speak('A, Apple')">🔊 Listen</button></div>
-    <div class="grid" id="alphabetGrid"></div>
-  </div>
-</section>
-
-<section id="numbers" class="page hidden">
-  <div class="panel">
-    <div class="section-head"><h2>🔢 Numbers 1 to 100</h2><p>Choose a number to see it and hear its name.</p></div>
-    <div class="learn-display" id="numberDisplay"><div class="big">1</div><div class="big-word">One</div><button class="primary" onclick="speak('One')">🔊 Listen</button></div>
-    <div class="grid" id="numberGrid"></div>
-  </div>
-</section>
-
-<section id="quiz" class="page hidden">
-  <div class="panel quiz-box">
-    <div class="section-head"><h2>🧠 Little Quiz</h2><p>Choose the correct answer. You can do it!</p></div>
-    <div id="quizType" class="pills"><span>Choose a game:</span></div>
-    <div class="actions"><button class="secondary" onclick="newQuiz('letter')">🔤 Letter quiz</button><button class="secondary" onclick="newQuiz('number')">🔢 Number quiz</button></div>
-    <div class="question" id="question">Press a quiz button to start!</div>
-    <div class="answers" id="answers"></div>
-    <div class="feedback" id="feedback" aria-live="polite"></div>
-    <div class="actions"><button class="primary" onclick="nextQuiz()">Next question →</button></div>
-    <p id="score">Score: 0</p>
-  </div>
-</section>
-</main>
-<footer>Made with 💜 for curious little learners · Free to use</footer>
+<section id="home" class="page active"><div class="hero"><div class="icons">🎈 🧸 🎨</div><h1 data-en="Learning is Fun!" data-ur="سیکھنا بہت مزے دار ہے!">Learning is Fun!</h1><p data-en="A happy place to learn letters, numbers, colors, animals and much more. Learn, listen, practise and play!" data-ur="حروف، گنتی، رنگ، جانور اور بہت کچھ سیکھنے کی خوبصورت جگہ۔ سیکھیں، سنیں، مشق کریں اور کھیلیں!">A happy place to learn letters, numbers, colors, animals and much more. Learn, listen, practise and play!</p><div class="pills"><span class="pill">🔤 ABC</span><span class="pill">🔢 1–100</span><span class="pill">🎨 Colors</span><span class="pill">🐯 Animals</span><span class="pill">✏️ Writing</span><span class="pill">🇬🇧 English + اردو</span></div></div><div class="cards" id="homeCards"></div></section>
+<section id="alphabet" class="page"><div class="panel"><div class="head"><h2>🔤 Alphabet A to Z</h2><p>Tap a letter to see its word and hear it.</p></div><div class="display" id="letterDisplay"><div class="big">A a</div><div class="emoji">🍎</div><div class="word">Apple</div><button class="primary" onclick="speak('A, Apple')">🔊 Listen</button></div><div class="grid" id="alphabetGrid"></div></div></section>
+<section id="numbers" class="page"><div class="panel"><div class="head"><h2>🔢 Numbers 1 to 100</h2><p>Tap any number to hear its English name.</p></div><div class="display" id="numberDisplay"><div class="big">1</div><div class="word">One</div><button class="primary" onclick="speak('One')">🔊 Listen</button></div><div class="numgrid" id="numberGrid"></div></div></section>
+<section id="colors" class="page"><div class="panel"><div class="head"><h2>🎨 Colors</h2><p>Learn the names of beautiful colors.</p></div><div class="grid" id="colorsGrid"></div></div></section>
+<section id="animals" class="page"><div class="panel"><div class="head"><h2>🐾 Animals</h2><p>Meet animals and learn their names.</p></div><div class="grid" id="animalsGrid"></div></div></section>
+<section id="fruits" class="page"><div class="panel"><div class="head"><h2>🍉 Fruits</h2><p>Learn yummy fruit names.</p></div><div class="grid" id="fruitsGrid"></div></div></section>
+<section id="vegetables" class="page"><div class="panel"><div class="head"><h2>🥕 Vegetables</h2><p>Discover healthy vegetables.</p></div><div class="grid" id="vegetablesGrid"></div></div></section>
+<section id="shapes" class="page"><div class="panel"><div class="head"><h2>🔺 Shapes</h2><p>Learn common shapes.</p></div><div class="grid" id="shapesGrid"></div></div></section>
+<section id="days" class="page"><div class="panel"><div class="head"><h2>📅 Days & Months</h2><p>Learn the days of the week and months of the year.</p></div><h3>Days of the week</h3><div class="grid" id="daysGrid"></div><h3>Months of the year</h3><div class="grid" id="monthsGrid"></div></div></section>
+<section id="body" class="page"><div class="panel"><div class="head"><h2>🧍 Body Parts</h2><p>Learn the names of body parts.</p></div><div class="grid" id="bodyGrid"></div></div></section>
+<section id="vehicles" class="page"><div class="panel"><div class="head"><h2>🚗 Vehicles</h2><p>Explore ways to travel.</p></div><div class="grid" id="vehiclesGrid"></div></div></section>
+<section id="words" class="page"><div class="panel"><div class="head"><h2>🗣️ First English Words</h2><p>Everyday words to practise.</p></div><div class="grid" id="wordsGrid"></div></div></section>
+<section id="math" class="page"><div class="panel"><div class="head"><h2>➕ Little Math</h2><p>Practise simple addition and subtraction.</p></div><div class="quiz"><div class="question" id="mathQuestion">2 + 3 = ?</div><div class="answers" id="mathAnswers"></div><div class="feedback" id="mathFeedback"></div><div class="actions"><button class="primary" onclick="newMath()">Next sum →</button></div><div class="score" id="mathScore">⭐ Correct: 0</div></div></div></section>
+<section id="writing" class="page"><div class="panel"><div class="head"><h2>✏️ Writing Practice</h2><p>Choose a letter or number, then trace it with your mouse or finger.</p></div><div class="actions"><button class="secondary" onclick="setTrace('A')">A</button><button class="secondary" onclick="setTrace('B')">B</button><button class="secondary" onclick="setTrace('C')">C</button><button class="secondary" onclick="setTrace('D')">D</button><button class="secondary" onclick="setTrace('1')">1</button><button class="secondary" onclick="setTrace('2')">2</button><button class="secondary" onclick="setTrace('3')">3</button><button class="secondary" onclick="setTrace('4')">4</button></div><div class="display trace"><div class="big" id="tracePrompt">A</div><b>Trace this below 👇</b></div><canvas id="pad" width="900" height="260"></canvas><div class="actions"><button class="primary" onclick="clearPad()">Clear board</button><button class="good" onclick="speak('Well done! Keep practising!')">🔊 Well done</button></div></div></section>
+<section id="quiz" class="page"><div class="panel quiz"><div class="head"><h2>🧠 Learning Quiz</h2><p>Choose a topic, answer questions and collect stars!</p></div><div class="actions"><button class="secondary" onclick="startQuiz('letter')">🔤 Letters</button><button class="secondary" onclick="startQuiz('number')">🔢 Numbers</button><button class="secondary" onclick="startQuiz('animal')">🐾 Animals</button><button class="secondary" onclick="startQuiz('fruit')">🍎 Fruits</button><button class="secondary" onclick="startQuiz('color')">🎨 Colors</button></div><div class="question" id="question">Choose a quiz to start!</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="score" id="score">⭐ Stars: 0</div><div class="actions"><button class="primary" onclick="nextQuiz()">Next question →</button></div></div></section>
+</main><footer>Made with 💜 for curious little learners · Free to use</footer>
 <script>
-const letters=[
-['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Giraffe','🦒'],['H','House','🏠'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nest','🪺'],['O','Owl','🦉'],['P','Panda','🐼'],['Q','Queen','👑'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Turtle','🐢'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Whale','🐳'],['X','Xylophone','🎼'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']
-];
-const numberWords=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-function numberName(n){if(n<20)return numberWords[n];if(n%10===0)return tens[Math.floor(n/10)];return tens[Math.floor(n/10)]+'-'+numberWords[n%10]}
-function speak(text){if(!('speechSynthesis'in window)){alert('Sorry, speech is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-const alphabetGrid=document.getElementById('alphabetGrid');
-letters.forEach(([letter,word,emoji])=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="letter">${letter}</span><span class="emoji">${emoji}</span><span class="word">${word}</span>`;b.setAttribute('aria-label',`${letter} for ${word}`);b.onclick=()=>{document.getElementById('letterDisplay').innerHTML=`<div class="big">${letter} ${letter.toLowerCase()}</div><div class="emoji">${emoji}</div><div class="big-word">${word}</div><button class="primary" onclick="speak('${letter}, ${word}')">🔊 Listen</button>`;speak(`${letter}, ${word}`)};alphabetGrid.appendChild(b)});
-const numberGrid=document.getElementById('numberGrid');
-for(let n=1;n<=100;n++){const b=document.createElement('button');b.className='number-tile';b.textContent=n;b.onclick=()=>{const name=numberName(n);document.getElementById('numberDisplay').innerHTML=`<div class="big">${n}</div><div class="big-word">${name}</div><button class="primary" onclick="speak('${name}')">🔊 Listen</button>`;speak(name)};numberGrid.appendChild(b)}
-let quizKind='letter',correct='',score=0;
-function newQuiz(kind){quizKind=kind;score=0;document.getElementById('score').textContent='Score: 0';nextQuiz()}
-function nextQuiz(){document.getElementById('feedback').textContent='';let opts=[];
-if(quizKind==='letter'){const target=letters[Math.floor(Math.random()*letters.length)];correct=target[0];document.getElementById('question').textContent=`Which letter is for ${target[1]} ${target[2]}?`;opts=[correct];while(opts.length<3){let x=letters[Math.floor(Math.random()*letters.length)][0];if(!opts.includes(x))opts.push(x)}}
-else{const n=Math.floor(Math.random()*20)+1;correct=String(n);document.getElementById('question').textContent=`Which number is ${numberName(n)}?`;opts=[correct];while(opts.length<3){let x=String(Math.floor(Math.random()*20)+1);if(!opts.includes(x))opts.push(x)}}
-opts.sort(()=>Math.random()-.5);const area=document.getElementById('answers');area.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(b.dataset.done)return;document.querySelectorAll('#answers button').forEach(q=>q.dataset.done='1');if(x===correct){document.getElementById('feedback').textContent='🎉 Great job! That is correct!';score++;document.getElementById('score').textContent='Score: '+score;speak('Great job!')}else{document.getElementById('feedback').textContent='😊 Good try! The correct answer is '+correct+'.';speak('Good try. The correct answer is '+correct)}};area.appendChild(b)})}
-function nextQuiz(){if(!correct){newQuiz('letter');return}let kind=quizKind;let opts=[];if(kind==='letter'){let target=letters[Math.floor(Math.random()*letters.length)];correct=target[0];document.getElementById('question').textContent=`Which letter is for ${target[1]} ${target[2]}?`;opts=[correct];while(opts.length<3){let x=letters[Math.floor(Math.random()*letters.length)][0];if(!opts.includes(x))opts.push(x)}}else{let n=Math.floor(Math.random()*20)+1;correct=String(n);document.getElementById('question').textContent=`Which number is ${numberName(n)}?`;opts=[correct];while(opts.length<3){let x=String(Math.floor(Math.random()*20)+1);if(!opts.includes(x))opts.push(x)}}opts.sort(()=>Math.random()-.5);document.getElementById('feedback').textContent='';let area=document.getElementById('answers');area.innerHTML='';opts.forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(area.dataset.answered)return;area.dataset.answered='1';if(x===correct){document.getElementById('feedback').textContent='🎉 Great job! That is correct!';score++;document.getElementById('score').textContent='Score: '+score;speak('Great job!')}else{document.getElementById('feedback').textContent='😊 Good try! The answer is '+correct+'.';speak('Good try. The answer is '+correct)}};area.appendChild(b)});document.getElementById('answers').dataset.answered=''}
+const letters=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Giraffe','🦒'],['H','House','🏠'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nest','🪺'],['O','Owl','🦉'],['P','Panda','🐼'],['Q','Queen','👑'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Turtle','🐢'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Whale','🐳'],['X','Xylophone','🎼'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']];
+const sets={
+colors:[['Red','🔴','سرخ'],['Blue','🔵','نیلا'],['Yellow','🟡','پیلا'],['Green','🟢','سبز'],['Orange','🟠','نارنجی'],['Purple','🟣','جامنی'],['Pink','🩷','گلابی'],['Black','⚫','کالا'],['White','⚪','سفید'],['Brown','🟤','بھورا']],
+animals:[['Cat','🐱','بلی'],['Dog','🐶','کتا'],['Lion','🦁','شیر'],['Elephant','🐘','ہاتھی'],['Monkey','🐵','بندر'],['Giraffe','🦒','زرافہ'],['Rabbit','🐰','خرگوش'],['Bear','🐻','ریچھ'],['Tiger','🐯','شیر'],['Fish','🐟','مچھلی'],['Bird','🐦','پرندہ'],['Horse','🐴','گھوڑا'],['Cow','🐮','گائے'],['Sheep','🐑','بھیڑ'],['Zebra','🦓','زیبرا'],['Panda','🐼','پانڈا']],
+fruits:[['Apple','🍎','سیب'],['Banana','🍌','کیلا'],['Orange','🍊','مالٹا'],['Grapes','🍇','انگور'],['Mango','🥭','آم'],['Watermelon','🍉','تربوز'],['Strawberry','🍓','اسٹرابیری'],['Pineapple','🍍','انناس'],['Peach','🍑','آڑو'],['Pear','🍐','ناشپاتی'],['Cherry','🍒','چیری'],['Lemon','🍋','لیموں']],
+vegetables:[['Carrot','🥕','گاجر'],['Potato','🥔','آلو'],['Tomato','🍅','ٹماٹر'],['Broccoli','🥦','بروکلی'],['Corn','🌽','مکئی'],['Cucumber','🥒','کھیرا'],['Onion','🧅','پیاز'],['Pepper','🫑','شملہ مرچ'],['Eggplant','🍆','بینگن'],['Mushroom','🍄','کھمبی']],
+shapes:[['Circle','⚪','دائرہ'],['Square','🟦','مربع'],['Triangle','🔺','مثلث'],['Rectangle','▭','مستطیل'],['Star','⭐','ستارہ'],['Heart','❤️','دل'],['Diamond','🔶','ہیرا'],['Oval','🥚','بیضوی']],
+days:[['Monday','📅','پیر'],['Tuesday','📅','منگل'],['Wednesday','📅','بدھ'],['Thursday','📅','جمعرات'],['Friday','📅','جمعہ'],['Saturday','📅','ہفتہ'],['Sunday','📅','اتوار']],
+months:['January','February','March','April','May','June','July','August','September','October','November','December'].map(x=>[x,'🗓️','']),
+body:[['Head','🙂','سر'],['Eyes','👀','آنکھیں'],['Ears','👂','کان'],['Nose','👃','ناک'],['Mouth','👄','منہ'],['Hands','🙌','ہاتھ'],['Arms','💪','بازو'],['Legs','🦵','ٹانگیں'],['Feet','🦶','پاؤں'],['Teeth','🦷','دانت']],
+vehicles:[['Car','🚗','گاڑی'],['Bus','🚌','بس'],['Train','🚆','ٹرین'],['Airplane','✈️','ہوائی جہاز'],['Bicycle','🚲','سائیکل'],['Motorcycle','🏍️','موٹر سائیکل'],['Boat','⛵','کشتی'],['Helicopter','🚁','ہیلی کاپٹر'],['Truck','🚚','ٹرک']],
+words:[['Hello','👋','سلام'],['Please','🙏','براہ کرم'],['Thank you','💝','شکریہ'],['Good morning','🌞','صبح بخیر'],['Book','📘','کتاب'],['Pencil','✏️','پنسل'],['School','🏫','اسکول'],['Water','💧','پانی'],['House','🏠','گھر'],['Friend','🧑‍🤝‍🧑','دوست']]
+};
+const months=sets.months;
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.getElementById('langBtn').onclick=()=>{document.documentElement.dir=document.documentElement.dir==='rtl'?'ltr':'rtl';document.getElementById('langBtn').textContent=document.documentElement.dir==='rtl'?'English':'اردو';};
+function tile(item){let [name,emoji,ur]=item;let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="emoji">${emoji}</span><span class="word">${name}</span><span class="urdu">${ur||''}</span>`;b.onclick=()=>speak(name);return b}
+function fill(id,arr){let root=document.getElementById(id);arr.forEach(x=>root.appendChild(tile(x)))}
+fill('colorsGrid',sets.colors);fill('animalsGrid',sets.animals);fill('fruitsGrid',sets.fruits);fill('vegetablesGrid',sets.vegetables);fill('shapesGrid',sets.shapes);fill('daysGrid',sets.days);fill('monthsGrid',months);fill('bodyGrid',sets.body);fill('vehiclesGrid',sets.vehicles);fill('wordsGrid',sets.words);
+letters.forEach(([l,w,e])=>{let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="big">${l}</span><span class="emoji">${e}</span><span class="word">${w}</span>`;b.onclick=()=>{document.getElementById('letterDisplay').innerHTML=`<div class="big">${l} ${l.toLowerCase()}</div><div class="emoji">${e}</div><div class="word">${w}</div><button class="primary" onclick="speak('${l}, ${w}')">🔊 Listen</button>`;speak(`${l}, ${w}`)};document.getElementById('alphabetGrid').appendChild(b)});
+const small=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function numberName(n){return n<20?small[n]:n%10===0?tens[n/10]:tens[Math.floor(n/10)]+'-'+small[n%10]}
+for(let n=1;n<=100;n++){let b=document.createElement('button');b.className='num';b.textContent=n;b.onclick=()=>{let w=numberName(n);document.getElementById('numberDisplay').innerHTML=`<div class="big">${n}</div><div class="word">${w}</div><button class="primary" onclick="speak('${w}')">🔊 Listen</button>`;speak(w)};document.getElementById('numberGrid').appendChild(b)}
+const homeTopics=[['🔤','Alphabet A–Z','Learn letters and words','alphabet'],['🔢','Numbers 1–100','Count and listen','numbers'],['🎨','Colors','Discover colors','colors'],['🐾','Animals','Meet animal friends','animals'],['🍉','Fruits','Learn fruit names','fruits'],['🥕','Vegetables','Healthy food words','vegetables'],['🔺','Shapes','Explore shapes','shapes'],['📅','Days & Months','Learn the calendar','days'],['🧍','Body Parts','Learn body words','body'],['🚗','Vehicles','Ways to travel','vehicles'],['🗣️','First Words','Everyday English','words'],['➕','Little Math','Addition and subtraction','math'],['✏️','Writing','Practise tracing','writing'],['🏆','Quiz Games','Test what you know','quiz']];
+homeTopics.forEach(([e,t,d,id],i)=>{let c=document.createElement('div');c.className='card '+['pink','blue','yellow','green'][i%4];c.innerHTML=`<h3>${e} ${t}</h3><p>${d}</p><button>Start learning →</button>`;c.querySelector('button').onclick=()=>showPage(id);document.getElementById('homeCards').appendChild(c)});
+let stars=0,quizType='letter',answer='';
+function startQuiz(type){quizType=type;nextQuiz()}
+function nextQuiz(){let opts=[],prompt='';if(quizType==='letter'){let t=letters[Math.floor(Math.random()*26)];answer=t[0];prompt=`Which letter is for ${t[1]} ${t[2]}?`;opts=[answer];while(opts.length<3){let x=letters[Math.floor(Math.random()*26)][0];if(!opts.includes(x))opts.push(x)}}else if(quizType==='number'){let n=Math.ceil(Math.random()*20);answer=String(n);prompt=`Which number is ${numberName(n)}?`;opts=[answer];while(opts.length<3){let x=String(Math.ceil(Math.random()*20));if(!opts.includes(x))opts.push(x)}}else{let arr=sets[quizType==='animal'?'animals':quizType==='fruit'?'fruits':'colors'];let t=arr[Math.floor(Math.random()*arr.length)];answer=t[0];prompt=`Find ${t[0]} ${t[1]}`;opts=[answer];while(opts.length<3){let x=arr[Math.floor(Math.random()*arr.length)][0];if(!opts.includes(x))opts.push(x)}}document.getElementById('question').textContent=prompt;document.getElementById('feedback').textContent='';let area=document.getElementById('answers');area.innerHTML='';area.dataset.done='';opts.sort(()=>Math.random()-.5).forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(area.dataset.done)return;area.dataset.done='1';if(x===answer){stars++;document.getElementById('feedback').textContent='🎉 Correct! You earned a star!';document.getElementById('score').textContent='⭐ Stars: '+stars;speak('Great job!')}else{document.getElementById('feedback').textContent='😊 Good try! The answer is '+answer+'.';speak('Good try')}};area.appendChild(b)})}
+let mathCorrect=0,mathAnswer=0;function newMath(){let a=Math.ceil(Math.random()*10),b=Math.ceil(Math.random()*10),sub=Math.random()>.5;if(sub&&b>a)[a,b]=[b,a];mathAnswer=sub?a-b:a+b;document.getElementById('mathQuestion').textContent=`${a} ${sub?'-':'+'} ${b} = ?`;let vals=new Set([mathAnswer]);while(vals.size<3)vals.add(Math.max(0,mathAnswer+Math.floor(Math.random()*7)-3));let box=document.getElementById('mathAnswers');box.innerHTML='';document.getElementById('mathFeedback').textContent='';[...vals].sort(()=>Math.random()-.5).forEach(v=>{let bt=document.createElement('button');bt.textContent=v;bt.onclick=()=>{if(box.dataset.done)return;box.dataset.done='1';if(v===mathAnswer){mathCorrect++;document.getElementById('mathFeedback').textContent='🎉 Well done!';document.getElementById('mathScore').textContent='⭐ Correct: '+mathCorrect;speak('Well done')}else document.getElementById('mathFeedback').textContent='Good try! The answer is '+mathAnswer};box.appendChild(bt)});box.dataset.done=''}newMath();
+const pad=document.getElementById('pad'),ctx=pad.getContext('2d');let drawing=false;function setTrace(x){document.getElementById('tracePrompt').textContent=x;clearPad()}function clearPad(){ctx.clearRect(0,0,pad.width,pad.height)}function point(e){let r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});pad.addEventListener('pointermove',e=>{if(!drawing)return;let p=point(e);ctx.lineWidth=10;ctx.lineCap='round';ctx.strokeStyle='#6654b8';ctx.lineTo(p.x,p.y);ctx.stroke()});['pointerup','pointercancel'].forEach(x=>pad.addEventListener(x,()=>drawing=false));
 </script>
-</body>
-</html>
+</body></html>
