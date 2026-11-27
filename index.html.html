@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A fun, free learning website for children to learn the English alphabet and numbers from 1 to 100.">
+<title>Little Stars Learning</title>
+<style>
+:root{--ink:#24324a;--pink:#ff7ca8;--blue:#65b9f4;--yellow:#ffd45e;--green:#75d6ad;--purple:#a995f5;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family: "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f8ff 55%,#f4fff7);min-height:100vh}
+header{padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:900;color:#6353b5}.logo span{font-size:1.8rem}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.tab{border:0;border-radius:15px;padding:12px 17px;font-weight:800;font-size:1rem;cursor:pointer;transition:.18s}
+button:hover,.tab:hover{transform:translateY(-2px);filter:brightness(.98)}
+nav button{background:white;color:var(--ink);box-shadow:0 4px 14px #34446614}
+nav button.active{background:#6353b5;color:white}
+main{max-width:1100px;margin:auto;padding:10px 20px 55px}
+.hero{text-align:center;padding:30px 15px 24px}.hero .sparkle{font-size:2.2rem}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:10px 0;color:#51449c}
+.hero p{font-size:1.15rem;color:#617087;margin:8px auto 20px;max-width:650px}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pills span{background:#fff;border-radius:99px;padding:8px 14px;font-weight:800;box-shadow:0 3px 12px #34446610}
+.panel{background:#ffffffd9;border:2px solid white;border-radius:28px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #34446612;margin:14px 0}
+.section-head{text-align:center;margin-bottom:22px}.section-head h2{font-size:2rem;margin:0 0 7px}.section-head p{color:#718096;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}
+.tile{min-height:130px;background:#fff;border:2px solid #edf0f7;border-radius:20px;padding:13px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--ink)}
+.tile:hover,.tile:focus{border-color:var(--purple);box-shadow:0 5px 16px #8b7ce833;outline:none}
+.letter{font-size:2.6rem;font-weight:1000;line-height:1;color:#6353b5}.word{font-size:1rem;font-weight:800}.emoji{font-size:1.7rem}
+.number-tile{min-height:76px;font-size:1.7rem;font-weight:900;background:#fff;border:2px solid #edf0f7;border-radius:17px;color:#397bb1;cursor:pointer}
+.number-tile:hover{background:#eaf6ff;border-color:var(--blue)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.feature-card{border-radius:23px;padding:23px;color:#24324a;min-height:180px}.feature-card:first-child{background:#fff0f5}.feature-card:last-child{background:#eaf6ff}
+.feature-card h3{font-size:1.35rem;margin:0 0 8px}.feature-card p{line-height:1.5}.feature-card button{background:#fff;color:#51449c}
+.learn-display{text-align:center;background:#fff;border-radius:24px;padding:22px;margin:18px auto;max-width:500px;border:2px dashed #d9d4f5}
+.big{font-size:5rem;font-weight:1000;color:#6353b5;line-height:1.1}.big-word{font-size:1.5rem;font-weight:900;margin:8px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.primary{background:#6353b5;color:#fff}.secondary{background:#eaf3ff;color:#356d9d}.success{background:#e4f8ed;color:#287a55}
+.quiz-box{text-align:center;max-width:650px;margin:auto}.question{font-size:2.4rem;font-weight:1000;margin:20px}.answers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.answers button{background:#f0edff;color:#51449c;min-width:90px;font-size:1.4rem}.feedback{font-size:1.15rem;font-weight:900;min-height:30px;margin-top:15px}
+footer{text-align:center;color:#7a8799;padding:20px;font-size:.9rem}
+.hidden{display:none!important}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center}.feature{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}.tile{min-height:115px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>🌟</span> Little Stars</div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="alphabet">A–Z Alphabet</button>
+    <button data-page="numbers">1–100 Numbers</button>
+    <button data-page="quiz">Quiz Game</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page">
+  <div class="hero">
+    <div class="sparkle">🎈 🧸 🎨</div>
+    <h1>Learning is Fun!</h1>
+    <p>Welcome, little learner! Let's discover letters, count numbers and play fun learning games.</p>
+    <div class="pills"><span>🔤 Learn A–Z</span><span>🔢 Count 1–100</span><span>🔊 Hear the sounds</span></div>
+  </div>
+  <div class="feature">
+    <div class="feature-card"><h3>🔤 Alphabet Adventure</h3><p>Meet all 26 letters and learn a new word for every letter.</p><button onclick="showPage('alphabet')">Start learning →</button></div>
+    <div class="feature-card"><h3>🔢 Number World</h3><p>Explore numbers from 1 to 100 and hear how to say them.</p><button onclick="showPage('numbers')">Start counting →</button></div>
+  </div>
+</section>
+
+<section id="alphabet" class="page hidden">
+  <div class="panel">
+    <div class="section-head"><h2>🔤 Learn the Alphabet</h2><p>Tap any letter to see its word and hear it spoken.</p></div>
+    <div class="learn-display" id="letterDisplay"><div class="big">A a</div><div class="emoji">🍎</div><div class="big-word">Apple</div><button class="primary" onclick="speak('A, Apple')">🔊 Listen</button></div>
+    <div class="grid" id="alphabetGrid"></div>
+  </div>
+</section>
+
+<section id="numbers" class="page hidden">
+  <div class="panel">
+    <div class="section-head"><h2>🔢 Numbers 1 to 100</h2><p>Choose a number to see it and hear its name.</p></div>
+    <div class="learn-display" id="numberDisplay"><div class="big">1</div><div class="big-word">One</div><button class="primary" onclick="speak('One')">🔊 Listen</button></div>
+    <div class="grid" id="numberGrid"></div>
+  </div>
+</section>
+
+<section id="quiz" class="page hidden">
+  <div class="panel quiz-box">
+    <div class="section-head"><h2>🧠 Little Quiz</h2><p>Choose the correct answer. You can do it!</p></div>
+    <div id="quizType" class="pills"><span>Choose a game:</span></div>
+    <div class="actions"><button class="secondary" onclick="newQuiz('letter')">🔤 Letter quiz</button><button class="secondary" onclick="newQuiz('number')">🔢 Number quiz</button></div>
+    <div class="question" id="question">Press a quiz button to start!</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><button class="primary" onclick="nextQuiz()">Next question →</button></div>
+    <p id="score">Score: 0</p>
+  </div>
+</section>
+</main>
+<footer>Made with 💜 for curious little learners · Free to use</footer>
+<script>
+const letters=[
+['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Giraffe','🦒'],['H','House','🏠'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nest','🪺'],['O','Owl','🦉'],['P','Panda','🐼'],['Q','Queen','👑'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Turtle','🐢'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Whale','🐳'],['X','Xylophone','🎼'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']
+];
+const numberWords=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function numberName(n){if(n<20)return numberWords[n];if(n%10===0)return tens[Math.floor(n/10)];return tens[Math.floor(n/10)]+'-'+numberWords[n%10]}
+function speak(text){if(!('speechSynthesis'in window)){alert('Sorry, speech is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const alphabetGrid=document.getElementById('alphabetGrid');
+letters.forEach(([letter,word,emoji])=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="letter">${letter}</span><span class="emoji">${emoji}</span><span class="word">${word}</span>`;b.setAttribute('aria-label',`${letter} for ${word}`);b.onclick=()=>{document.getElementById('letterDisplay').innerHTML=`<div class="big">${letter} ${letter.toLowerCase()}</div><div class="emoji">${emoji}</div><div class="big-word">${word}</div><button class="primary" onclick="speak('${letter}, ${word}')">🔊 Listen</button>`;speak(`${letter}, ${word}`)};alphabetGrid.appendChild(b)});
+const numberGrid=document.getElementById('numberGrid');
+for(let n=1;n<=100;n++){const b=document.createElement('button');b.className='number-tile';b.textContent=n;b.onclick=()=>{const name=numberName(n);document.getElementById('numberDisplay').innerHTML=`<div class="big">${n}</div><div class="big-word">${name}</div><button class="primary" onclick="speak('${name}')">🔊 Listen</button>`;speak(name)};numberGrid.appendChild(b)}
+let quizKind='letter',correct='',score=0;
+function newQuiz(kind){quizKind=kind;score=0;document.getElementById('score').textContent='Score: 0';nextQuiz()}
+function nextQuiz(){document.getElementById('feedback').textContent='';let opts=[];
+if(quizKind==='letter'){const target=letters[Math.floor(Math.random()*letters.length)];correct=target[0];document.getElementById('question').textContent=`Which letter is for ${target[1]} ${target[2]}?`;opts=[correct];while(opts.length<3){let x=letters[Math.floor(Math.random()*letters.length)][0];if(!opts.includes(x))opts.push(x)}}
+else{const n=Math.floor(Math.random()*20)+1;correct=String(n);document.getElementById('question').textContent=`Which number is ${numberName(n)}?`;opts=[correct];while(opts.length<3){let x=String(Math.floor(Math.random()*20)+1);if(!opts.includes(x))opts.push(x)}}
+opts.sort(()=>Math.random()-.5);const area=document.getElementById('answers');area.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(b.dataset.done)return;document.querySelectorAll('#answers button').forEach(q=>q.dataset.done='1');if(x===correct){document.getElementById('feedback').textContent='🎉 Great job! That is correct!';score++;document.getElementById('score').textContent='Score: '+score;speak('Great job!')}else{document.getElementById('feedback').textContent='😊 Good try! The correct answer is '+correct+'.';speak('Good try. The correct answer is '+correct)}};area.appendChild(b)})}
+function nextQuiz(){if(!correct){newQuiz('letter');return}let kind=quizKind;let opts=[];if(kind==='letter'){let target=letters[Math.floor(Math.random()*letters.length)];correct=target[0];document.getElementById('question').textContent=`Which letter is for ${target[1]} ${target[2]}?`;opts=[correct];while(opts.length<3){let x=letters[Math.floor(Math.random()*letters.length)][0];if(!opts.includes(x))opts.push(x)}}else{let n=Math.floor(Math.random()*20)+1;correct=String(n);document.getElementById('question').textContent=`Which number is ${numberName(n)}?`;opts=[correct];while(opts.length<3){let x=String(Math.floor(Math.random()*20)+1);if(!opts.includes(x))opts.push(x)}}opts.sort(()=>Math.random()-.5);document.getElementById('feedback').textContent='';let area=document.getElementById('answers');area.innerHTML='';opts.forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(area.dataset.answered)return;area.dataset.answered='1';if(x===correct){document.getElementById('feedback').textContent='🎉 Great job! That is correct!';score++;document.getElementById('score').textContent='Score: '+score;speak('Great job!')}else{document.getElementById('feedback').textContent='😊 Good try! The answer is '+correct+'.';speak('Good try. The answer is '+correct)}};area.appendChild(b)});document.getElementById('answers').dataset.answered=''}
+</script>
+</body>
+</html>
