@@ -23,6 +23,30 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 </style>
 </head>
 <body>
+<div id="portal" class="portal-wrap">
+  <div class="portal-card">
+    <div class="portal-brand">🌟 Little Stars Learning</div>
+    <h1>Welcome, Little Star!</h1>
+    <p>اپنا نام منتخب کریں اور اپنا سیکھنے کا سفر شروع کریں۔</p>
+    <div id="studentLogin">
+      <label for="studentSelect">بچے کا نام</label>
+      <select id="studentSelect"><option value="">پہلے نام لوڈ ہونے دیں...</option></select>
+      <button class="portal-primary" id="studentEnter">بچے کے طور پر داخل ہوں</button>
+      <p class="portal-note">اگر آپ کا نام فہرست میں نہیں ہے تو Admin سے رابطہ کریں۔</p>
+    </div>
+    <button class="portal-link" id="showAdmin">Admin Dashboard</button>
+    <div id="adminLogin" hidden>
+      <h2>Admin Login</h2>
+      <input id="adminEmail" type="email" placeholder="Admin email">
+      <input id="adminPassword" type="password" placeholder="Password">
+      <button class="portal-primary" id="adminEnter">Admin Login</button>
+      <button class="portal-link" id="backToStudent">واپس</button>
+      <p id="loginMessage" class="portal-note"></p>
+    </div>
+  </div>
+</div>
+<div id="learningApp" hidden>
+
 <header><div class="logo">🌟 Little Stars</div><nav id="nav">
 <button class="active" data-page="home">Home</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
 </nav><button class="lang" id="langBtn">اردو</button></header>
@@ -43,7 +67,66 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 <section id="writing" class="page"><div class="panel"><div class="head"><h2>✏️ Writing Practice</h2><p>Choose a letter or number, then trace it with your mouse or finger.</p></div><div class="actions"><button class="secondary" onclick="setTrace('A')">A</button><button class="secondary" onclick="setTrace('B')">B</button><button class="secondary" onclick="setTrace('C')">C</button><button class="secondary" onclick="setTrace('D')">D</button><button class="secondary" onclick="setTrace('1')">1</button><button class="secondary" onclick="setTrace('2')">2</button><button class="secondary" onclick="setTrace('3')">3</button><button class="secondary" onclick="setTrace('4')">4</button></div><div class="display trace"><div class="big" id="tracePrompt">A</div><b>Trace this below 👇</b></div><canvas id="pad" width="900" height="260"></canvas><div class="actions"><button class="primary" onclick="clearPad()">Clear board</button><button class="good" onclick="speak('Well done! Keep practising!')">🔊 Well done</button></div></div></section>
 <section id="quiz" class="page"><div class="panel quiz"><div class="head"><h2>🧠 Learning Quiz</h2><p>Choose a topic, answer questions and collect stars!</p></div><div class="actions"><button class="secondary" onclick="startQuiz('letter')">🔤 Letters</button><button class="secondary" onclick="startQuiz('number')">🔢 Numbers</button><button class="secondary" onclick="startQuiz('animal')">🐾 Animals</button><button class="secondary" onclick="startQuiz('fruit')">🍎 Fruits</button><button class="secondary" onclick="startQuiz('color')">🎨 Colors</button></div><div class="question" id="question">Choose a quiz to start!</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="score" id="score">⭐ Stars: 0</div><div class="actions"><button class="primary" onclick="nextQuiz()">Next question →</button></div></div></section>
 </main><footer>Made with 💜 for curious little learners · Free to use</footer>
+<div id="studentPanel" class="portal-drawer" hidden>
+  <div class="portal-drawer-head">
+    <div><strong id="studentWelcome">Welcome!</strong><div id="studentStats" class="portal-note"></div></div>
+    <button id="studentLogout" class="portal-small">Logout</button>
+  </div>
+  <h2>آپ کے Learning Tasks</h2>
+  <div id="studentTasks" class="portal-task-list"></div>
+</div>
+<div id="adminPanel" class="portal-drawer" hidden>
+  <div class="portal-drawer-head"><strong>Admin Dashboard</strong><button id="adminLogout" class="portal-small">Logout</button></div>
+  <div class="portal-admin-grid">
+    <section class="portal-section">
+      <h3>بچہ شامل کریں</h3>
+      <input id="newChildName" placeholder="بچے کا نام">
+      <button id="addChild" class="portal-primary">Add Child</button>
+    </section>
+    <section class="portal-section">
+      <h3>نیا Task شامل کریں</h3>
+      <input id="newTaskTitle" placeholder="Task title">
+      <input id="newTaskCategory" placeholder="Category (مثلاً Alphabet)">
+      <input id="newTaskDescription" placeholder="Description">
+      <input id="newTaskPoints" type="number" min="1" value="10" placeholder="Points">
+      <button id="addTask" class="portal-primary">Add Task</button>
+    </section>
+  </div>
+  <section class="portal-section">
+    <h3>بچوں کی فہرست</h3><div id="adminChildren" class="portal-task-list"></div>
+  </section>
+  <section class="portal-section">
+    <h3>تمام Tasks</h3><div id="adminTasks" class="portal-task-list"></div>
+  </section>
+  <section class="portal-section">
+    <h3>کام کی منظوری کی درخواستیں <span id="pendingCount" class="portal-count">0</span></h3>
+    <div id="adminRequests" class="portal-task-list"></div>
+  </section>
+</div>
+</div>
+<style>
+.portal-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#fff5f8,#f0f8ff 58%,#f2fff7)}
+.portal-card{width:min(100%,480px);background:white;border:2px solid #fff;border-radius:26px;padding:30px;box-shadow:0 12px 36px #34446620;text-align:center}
+.portal-brand{font-size:1.35rem;font-weight:900;color:#6654b8}.portal-card h1{color:#51449c;margin:14px 0 8px}
+.portal-card p{color:#718096}.portal-card label{display:block;text-align:left;font-weight:800;margin:18px 0 7px}
+.portal-card input,.portal-card select,.portal-section input{width:100%;padding:12px;border:1px solid #dce2ee;border-radius:12px;margin:6px 0;font:inherit}
+.portal-primary{display:block;width:100%;background:#6654b8;color:white;margin:12px 0;padding:13px}
+.portal-link{background:transparent;color:#6654b8;text-decoration:underline}.portal-note{font-size:.88rem;color:#718096}
+.portal-drawer{position:fixed;z-index:20;right:16px;top:16px;bottom:16px;width:min(560px,calc(100vw - 32px));overflow:auto;background:#fff;border:2px solid #e8ecf4;border-radius:22px;padding:20px;box-shadow:0 12px 45px #17243c35}
+.portal-drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e8ecf4;padding-bottom:14px;margin-bottom:14px}
+.portal-small{background:#edf7ff;color:#356d9d}.portal-task-list{display:grid;gap:10px;margin:12px 0}
+.portal-task{background:#f7f8ff;border:1px solid #e8ecf4;border-radius:14px;padding:13px}
+.portal-task h4{margin:0 0 5px}.portal-task p{margin:5px 0;color:#68758a}
+.portal-task button{margin:5px 5px 0 0}.portal-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portal-section{background:#fbfcff;border:1px solid #e8ecf4;border-radius:16px;padding:14px;margin:12px 0}
+.portal-section h3{margin:0 0 10px}.portal-count{background:#fff0f5;border-radius:20px;padding:3px 9px}
+@media(max-width:600px){.portal-admin-grid{grid-template-columns:1fr}.portal-card{padding:22px}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+
 const letters=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Giraffe','🦒'],['H','House','🏠'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nest','🪺'],['O','Owl','🦉'],['P','Panda','🐼'],['Q','Queen','👑'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Turtle','🐢'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Whale','🐳'],['X','Xylophone','🎼'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']];
 const sets={
 colors:[['Red','🔴','سرخ'],['Blue','🔵','نیلا'],['Yellow','🟡','پیلا'],['Green','🟢','سبز'],['Orange','🟠','نارنجی'],['Purple','🟣','جامنی'],['Pink','🩷','گلابی'],['Black','⚫','کالا'],['White','⚪','سفید'],['Brown','🟤','بھورا']],
@@ -76,5 +159,128 @@ function startQuiz(type){quizType=type;nextQuiz()}
 function nextQuiz(){let opts=[],prompt='';if(quizType==='letter'){let t=letters[Math.floor(Math.random()*26)];answer=t[0];prompt=`Which letter is for ${t[1]} ${t[2]}?`;opts=[answer];while(opts.length<3){let x=letters[Math.floor(Math.random()*26)][0];if(!opts.includes(x))opts.push(x)}}else if(quizType==='number'){let n=Math.ceil(Math.random()*20);answer=String(n);prompt=`Which number is ${numberName(n)}?`;opts=[answer];while(opts.length<3){let x=String(Math.ceil(Math.random()*20));if(!opts.includes(x))opts.push(x)}}else{let arr=sets[quizType==='animal'?'animals':quizType==='fruit'?'fruits':'colors'];let t=arr[Math.floor(Math.random()*arr.length)];answer=t[0];prompt=`Find ${t[0]} ${t[1]}`;opts=[answer];while(opts.length<3){let x=arr[Math.floor(Math.random()*arr.length)][0];if(!opts.includes(x))opts.push(x)}}document.getElementById('question').textContent=prompt;document.getElementById('feedback').textContent='';let area=document.getElementById('answers');area.innerHTML='';area.dataset.done='';opts.sort(()=>Math.random()-.5).forEach(x=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{if(area.dataset.done)return;area.dataset.done='1';if(x===answer){stars++;document.getElementById('feedback').textContent='🎉 Correct! You earned a star!';document.getElementById('score').textContent='⭐ Stars: '+stars;speak('Great job!')}else{document.getElementById('feedback').textContent='😊 Good try! The answer is '+answer+'.';speak('Good try')}};area.appendChild(b)})}
 let mathCorrect=0,mathAnswer=0;function newMath(){let a=Math.ceil(Math.random()*10),b=Math.ceil(Math.random()*10),sub=Math.random()>.5;if(sub&&b>a)[a,b]=[b,a];mathAnswer=sub?a-b:a+b;document.getElementById('mathQuestion').textContent=`${a} ${sub?'-':'+'} ${b} = ?`;let vals=new Set([mathAnswer]);while(vals.size<3)vals.add(Math.max(0,mathAnswer+Math.floor(Math.random()*7)-3));let box=document.getElementById('mathAnswers');box.innerHTML='';document.getElementById('mathFeedback').textContent='';[...vals].sort(()=>Math.random()-.5).forEach(v=>{let bt=document.createElement('button');bt.textContent=v;bt.onclick=()=>{if(box.dataset.done)return;box.dataset.done='1';if(v===mathAnswer){mathCorrect++;document.getElementById('mathFeedback').textContent='🎉 Well done!';document.getElementById('mathScore').textContent='⭐ Correct: '+mathCorrect;speak('Well done')}else document.getElementById('mathFeedback').textContent='Good try! The answer is '+mathAnswer};box.appendChild(bt)});box.dataset.done=''}newMath();
 const pad=document.getElementById('pad'),ctx=pad.getContext('2d');let drawing=false;function setTrace(x){document.getElementById('tracePrompt').textContent=x;clearPad()}function clearPad(){ctx.clearRect(0,0,pad.width,pad.height)}function point(e){let r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});pad.addEventListener('pointermove',e=>{if(!drawing)return;let p=point(e);ctx.lineWidth=10;ctx.lineCap='round';ctx.strokeStyle='#6654b8';ctx.lineTo(p.x,p.y);ctx.stroke()});['pointerup','pointercancel'].forEach(x=>pad.addEventListener(x,()=>drawing=false));
+</script>
+<script>
+
+// Firebase connection for Little Stars Learning
+const firebaseConfig = {
+  apiKey: "AIzaSyAqtacxVmcIXxTqX65SzqIQpUB72sgeOg4",
+  authDomain: "little-stars-learning.firebaseapp.com",
+  projectId: "little-stars-learning",
+  storageBucket: "little-stars-learning.firebasestorage.app",
+  messagingSenderId: "42442348125",
+  appId: "1:42442348125:web:f59c00dc4ee82062f29fb4",
+  measurementId: "G-C659XD3VEE"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+let activeChild = null;
+let stopStudentTasks = null, stopChildren = null, stopTasks = null, stopRequests = null;
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function portalMessage(message){ $('loginMessage').textContent = message; }
+function stopListeners(){ [stopStudentTasks,stopChildren,stopTasks,stopRequests].forEach(fn=>{if(fn)fn()}); stopStudentTasks=stopChildren=stopTasks=stopRequests=null; }
+function showPortal(){ $('portal').hidden=false; $('learningApp').hidden=true; $('studentPanel').hidden=true; $('adminPanel').hidden=true; }
+async function loadChildNames(){
+  try {
+    if (!auth.currentUser) await auth.signInAnonymously();
+    const snap = await db.collection('children').where('active','==',true).get();
+    const select=$('studentSelect'); select.innerHTML='<option value="">اپنا نام منتخب کریں</option>';
+    snap.forEach(doc=>{const d=doc.data();const op=document.createElement('option');op.value=doc.id;op.textContent=d.name||'Unnamed child';select.appendChild(op)});
+    if (!snap.size) select.innerHTML='<option value="">ابھی کوئی بچہ شامل نہیں — Admin سے رابطہ کریں</option>';
+  } catch(e){ $('studentSelect').innerHTML='<option value="">نام لوڈ نہیں ہوئے</option>'; console.error(e); }
+}
+$('showAdmin').onclick=()=>{ $('studentLogin').hidden=true; $('showAdmin').hidden=true; $('adminLogin').hidden=false; };
+$('backToStudent').onclick=()=>{ $('adminLogin').hidden=true; $('studentLogin').hidden=false; $('showAdmin').hidden=false; portalMessage(''); };
+$('studentEnter').onclick=async()=>{
+  const id=$('studentSelect').value;if(!id){alert('براہ کرم اپنا نام منتخب کریں۔');return}
+  try{
+    if(auth.currentUser && !auth.currentUser.isAnonymous) await auth.signOut();
+    if(!auth.currentUser) await auth.signInAnonymously();
+    const doc=await db.collection('children').doc(id).get();if(!doc.exists || doc.data().active===false){alert('یہ پروفائل دستیاب نہیں۔');return}
+    activeChild={id,name:doc.data().name||'Student'};
+    $('portal').hidden=true;$('learningApp').hidden=false;$('studentPanel').hidden=false;$('adminPanel').hidden=true;
+    $('studentWelcome').textContent='🌟 خوش آمدید، '+activeChild.name;
+    showPage('home'); watchStudentTasks();
+  }catch(e){alert('داخلہ نہیں ہو سکا: '+e.message)}
+};
+function watchStudentTasks(){
+  if(stopStudentTasks)stopStudentTasks();
+  stopStudentTasks=db.collection('tasks').where('active','==',true).onSnapshot(snap=>{
+    const box=$('studentTasks');box.innerHTML='';
+    snap.forEach(doc=>{
+      const t=doc.data(), div=document.createElement('div');div.className='portal-task';
+      div.innerHTML=`<h4>${esc(t.title)}</h4><p>${esc(t.category||'Learning')} · ${Number(t.points||0)} ⭐</p><p>${esc(t.description||'')}</p><button class="portal-small" data-open="${esc(t.category||t.title)}">سبق کھولیں</button><button class="portal-primary" data-submit="${doc.id}">کام مکمل ہونے پر جمع کریں</button>`;
+      div.querySelector('[data-open]').onclick=()=>{const key=(t.category||t.title||'').toLowerCase();const map=[['alphabet','alphabet'],['abc','alphabet'],['number','numbers'],['color','colors'],['animal','animals'],['fruit','fruits'],['vegetable','vegetables'],['shape','shapes'],['day','days'],['body','body'],['vehicle','vehicles'],['word','words'],['math','math'],['writing','writing'],['game','quiz'],['quiz','quiz']];const found=map.find(([k])=>key.includes(k));showPage(found?found[1]:'home');};
+      div.querySelector('[data-submit]').onclick=()=>submitCompletion(doc.id,t.title||'Task');
+      box.appendChild(div);
+    });
+    if(!snap.size)box.textContent='ابھی کوئی Task موجود نہیں۔';
+  },e=>console.error(e));
+  db.collection('children').doc(activeChild.id).onSnapshot(doc=>{
+    if(doc.exists){const d=doc.data();$('studentStats').textContent=`⭐ پوائنٹس: ${d.points||0} · مکمل کام: ${d.completedTasks||0}`;}
+  });
+}
+async function submitCompletion(taskId,taskTitle){
+  try{
+    const existing=await db.collection('completionRequests').where('studentId','==',activeChild.id).where('taskId','==',taskId).where('status','==','pending').get();
+    if(!existing.empty){alert('آپ کی اس Task کی درخواست پہلے ہی Admin کے پاس موجود ہے۔');return}
+    await db.collection('completionRequests').add({studentId:activeChild.id,studentName:activeChild.name,taskId,taskTitle,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    alert('آپ کی درخواست Admin کو بھیج دی گئی ہے۔ منظوری کے بعد Stars ملیں گے۔');
+  }catch(e){alert('درخواست جمع نہیں ہو سکی: '+e.message)}
+}
+$('studentLogout').onclick=async()=>{stopListeners();activeChild=null;await auth.signOut();showPortal();await loadChildNames()};
+$('adminEnter').onclick=async()=>{
+  const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
+  try{await auth.signInWithEmailAndPassword(email,password);$('portal').hidden=true;$('learningApp').hidden=false;$('adminPanel').hidden=false;$('studentPanel').hidden=true;startAdminDashboard();}
+  catch(e){portalMessage('Login ناکام: '+e.message)}
+};
+function startAdminDashboard(){
+  stopListeners();
+  stopChildren=db.collection('children').onSnapshot(s=>{const b=$('adminChildren');b.innerHTML='';s.forEach(d=>{const x=d.data(),el=document.createElement('div');el.className='portal-task';el.innerHTML=`<b>${esc(x.name)}</b> · ⭐ ${x.points||0} · مکمل: ${x.completedTasks||0}`;b.appendChild(el)})});
+  stopTasks=db.collection('tasks').onSnapshot(s=>{const b=$('adminTasks');b.innerHTML='';s.forEach(d=>{const x=d.data(),el=document.createElement('div');el.className='portal-task';el.innerHTML=`<b>${esc(x.title)}</b> · ${esc(x.category||'')} · ⭐ ${x.points||0} · ${x.active===false?'Inactive':'Active'}`;b.appendChild(el)})});
+  stopRequests=db.collection('completionRequests').where('status','==','pending').onSnapshot(s=>{
+    $('pendingCount').textContent=s.size;const b=$('adminRequests');b.innerHTML='';
+    s.forEach(d=>{const x=d.data(),el=document.createElement('div');el.className='portal-task';el.innerHTML=`<h4>${esc(x.studentName)} — ${esc(x.taskTitle)}</h4><p>منظوری کے منتظر</p><button class="portal-primary">Approve</button><button class="portal-small">Reject</button>`;
+      el.querySelector('.portal-primary').onclick=()=>reviewRequest(d.id,true);
+      el.querySelector('.portal-small').onclick=()=>reviewRequest(d.id,false);b.appendChild(el);
+    });
+    if(!s.size)b.textContent='اس وقت کوئی نئی درخواست نہیں۔';
+  });
+}
+async function reviewRequest(requestId,approve){
+  try{
+    const reqRef=db.collection('completionRequests').doc(requestId);
+    await db.runTransaction(async tx=>{
+      const reqSnap=await tx.get(reqRef);if(!reqSnap.exists || reqSnap.data().status!=='pending')throw new Error('یہ درخواست پہلے ہی دیکھی جا چکی ہے۔');
+      const r=reqSnap.data();
+      if(approve){
+        const childRef=db.collection('children').doc(r.studentId),taskRef=db.collection('tasks').doc(r.taskId);
+        const childSnap=await tx.get(childRef),taskSnap=await tx.get(taskRef);
+        if(!childSnap.exists || !taskSnap.exists)throw new Error('بچے یا Task کا ریکارڈ نہیں ملا۔');
+        const points=Number(taskSnap.data().points||0);
+        tx.update(childRef,{points:firebase.firestore.FieldValue.increment(points),completedTasks:firebase.firestore.FieldValue.increment(1)});
+        const rewardRef=db.collection('rewardLog').doc();
+        tx.set(rewardRef,{studentId:r.studentId,studentName:r.studentName,taskId:r.taskId,taskTitle:r.taskTitle,points,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      }
+      tx.update(reqRef,{status:approve?'approved':'rejected',reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    });
+  }catch(e){alert('عمل مکمل نہیں ہوا: '+e.message)}
+}
+$('addChild').onclick=async()=>{
+  const name=$('newChildName').value.trim();if(!name)return alert('بچے کا نام لکھیں۔');
+  try{await db.collection('children').add({name,points:0,active:true,completedTasks:0});$('newChildName').value='';}
+  catch(e){alert(e.message)}
+};
+$('addTask').onclick=async()=>{
+  const title=$('newTaskTitle').value.trim(),category=$('newTaskCategory').value.trim(),description=$('newTaskDescription').value.trim(),points=Math.max(1,Number($('newTaskPoints').value||10));
+  if(!title)return alert('Task کا نام لکھیں۔');
+  try{await db.collection('tasks').add({title,category,description,points,active:true});$('newTaskTitle').value='';$('newTaskCategory').value='';$('newTaskDescription').value='';}
+  catch(e){alert(e.message)}
+};
+$('adminLogout').onclick=async()=>{stopListeners();await auth.signOut();$('adminPanel').hidden=true;showPortal();await loadChildNames()};
+loadChildNames();
+
 </script>
 </body></html>
