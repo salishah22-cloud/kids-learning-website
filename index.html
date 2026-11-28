@@ -159,8 +159,26 @@ words:[['Hello','👋','سلام'],['Please','🙏','براہ کرم'],['Thank y
 };
 const months=sets.months;
 function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function showPage(id, push=true){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(push && activeChild){
+    history.pushState({littleStars:'child',page:id},'',location.pathname+location.search);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+window.addEventListener('popstate', event=>{
+  if(activeChild){
+    if(event.state && event.state.littleStars==='child' && event.state.page){
+      showPage(event.state.page,false);
+    }else{
+      history.pushState({littleStars:'child',page:document.querySelector('.page.active')?.id||'home'},'',location.pathname+location.search);
+      showPage('home',false);
+    }
+  }
+});
+
 document.getElementById('langBtn').onclick=()=>{document.documentElement.dir=document.documentElement.dir==='rtl'?'ltr':'rtl';document.getElementById('langBtn').textContent=document.documentElement.dir==='rtl'?'English':'اردو';};
 function tile(item){let [name,emoji,ur]=item;let b=document.createElement('button');b.className='tile';b.innerHTML=`<span class="emoji">${emoji}</span><span class="word">${name}</span><span class="urdu">${ur||''}</span>`;b.onclick=()=>speak(name);return b}
 function fill(id,arr){let root=document.getElementById(id);arr.forEach(x=>root.appendChild(tile(x)))}
@@ -193,6 +211,7 @@ if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 let activeChild = null;
+const CHILD_SESSION_KEY = 'littleStarsActiveChildId';
 let stopStudentTasks = null, stopChildren = null, stopTasks = null, stopRequests = null;
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -210,17 +229,27 @@ async function loadChildNames(){
 }
 $('showAdmin').onclick=()=>{ $('studentLogin').hidden=true; $('showAdmin').hidden=true; $('adminLogin').hidden=false; };
 $('backToStudent').onclick=()=>{ $('adminLogin').hidden=true; $('studentLogin').hidden=false; $('showAdmin').hidden=false; portalMessage(''); };
-$('studentEnter').onclick=async()=>{
-  const id=$('studentSelect').value;if(!id){alert('براہ کرم اپنا نام منتخب کریں۔');return}
+async function enterChild(id, restore=false){
   try{
     if(auth.currentUser && !auth.currentUser.isAnonymous) await auth.signOut();
     if(!auth.currentUser) await auth.signInAnonymously();
-    const doc=await db.collection('children').doc(id).get();if(!doc.exists || doc.data().active===false){alert('یہ پروفائل دستیاب نہیں۔');return}
+    const doc=await db.collection('children').doc(id).get();
+    if(!doc.exists || doc.data().active===false){localStorage.removeItem(CHILD_SESSION_KEY);showPortal();return}
     activeChild={id,name:doc.data().name||'Student'};
+    localStorage.setItem(CHILD_SESSION_KEY,id);
     $('portal').hidden=true;$('learningApp').hidden=false;$('studentPanel').hidden=false;$('adminPanel').hidden=true;
     $('studentWelcome').textContent='🌟 خوش آمدید، '+activeChild.name;
-    showPage('home'); watchStudentTasks();
-  }catch(e){alert('داخلہ نہیں ہو سکا: '+e.message)}
+    if(!restore) showPage('home');
+    watchStudentTasks();
+    if(!history.state || history.state.littleStars !== 'child'){
+      history.pushState({littleStars:'child',page:'home'},'',location.pathname+location.search);
+    }
+  }catch(e){if(!restore)alert('داخلہ نہیں ہو سکا: '+e.message);console.error(e)}
+}
+$('studentEnter').onclick=async()=>{
+  const id=$('studentSelect').value;
+  if(!id){alert('براہِ کرم اپنا نام منتخب کریں۔');return}
+  await enterChild(id,false);
 };
 function watchStudentTasks(){
   if(stopStudentTasks)stopStudentTasks();
@@ -299,7 +328,18 @@ $('addTask').onclick=async()=>{
   catch(e){alert(e.message)}
 };
 $('adminLogout').onclick=async()=>{stopListeners();await auth.signOut();$('adminPanel').hidden=true;showPortal();await loadChildNames()};
-loadChildNames();
+loadChildNames().then(async()=>{
+  const savedChildId=localStorage.getItem(CHILD_SESSION_KEY);
+  if(savedChildId && auth.currentUser && auth.currentUser.isAnonymous){
+    await enterChild(savedChildId,true);
+  }else if(savedChildId && !auth.currentUser){
+    auth.onAuthStateChanged(async user=>{
+      if(user && user.isAnonymous && localStorage.getItem(CHILD_SESSION_KEY)===savedChildId){
+        await enterChild(savedChildId,true);
+      }
+    });
+  }
+});
 
 </script>
 </body></html>
