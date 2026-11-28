@@ -253,7 +253,12 @@ async function enterChild(id, restore=false){
     localStorage.setItem(CHILD_SESSION_KEY,id);
     $('portal').hidden=true;$('learningApp').hidden=false;$('studentPanel').hidden=false;$('adminPanel').hidden=true;
     $('studentWelcome').textContent='🌟 خوش آمدید، '+activeChild.name;
-    if(!restore) showPage('home');
+    if(!restore) {
+      showPage('home');
+      // Personal spoken welcome for every child who selects their name.
+      const welcomeName = activeChild.name;
+      setTimeout(()=>speak(`Hello, welcome ${welcomeName}! I'm so happy you're here. Are you ready to learn something new? Let's have fun!`), 350);
+    }
     watchStudentTasks();
     if(!history.state || history.state.littleStars !== 'child'){
       history.pushState({littleStars:'child',page:'home'},'',location.pathname+location.search);
