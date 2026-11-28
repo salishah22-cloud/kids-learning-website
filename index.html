@@ -20,6 +20,26 @@ main{max-width:1150px;margin:auto;padding:18px 18px 45px}.page{display:none}.pag
 canvas{width:100%;height:180px;border:2px dashed #c9c1ef;border-radius:16px;background:white;touch-action:none}.trace{text-align:center}.trace .big{font-size:4rem}
 footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 @media(max-width:650px){header{justify-content:center}nav{justify-content:center}nav button{font-size:.83rem;padding:8px 10px}.grid{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
+
+/* Little Stars 3D Adventure World */
+.adventure-wrap{background:linear-gradient(160deg,#83e7f5 0%,#b9f2dc 48%,#fff0bd 100%);border:4px solid #fff;border-radius:28px;padding:clamp(14px,3vw,28px);box-shadow:0 14px 0 #9dc9d1,0 22px 35px #34536b25;overflow:hidden;position:relative}
+.adventure-top{text-align:center;color:#25436a}.adventure-top h2{font-size:clamp(1.8rem,5vw,2.8rem);margin:4px}.adventure-top p{margin:6px auto 16px;max-width:650px}
+.world-scene{position:relative;min-height:300px;border-radius:24px;background:linear-gradient(#78dafa 0 55%,#6bd6a4 56% 100%);overflow:hidden;border:3px solid #fff;box-shadow:inset 0 -12px 0 #4eb987}
+.world-sun{position:absolute;right:9%;top:9%;font-size:3rem;filter:drop-shadow(0 5px 2px #d99b4b55)}
+.cloud{position:absolute;font-size:3rem;opacity:.8;animation:cloudFloat 7s ease-in-out infinite alternate}.cloud.c1{left:8%;top:12%}.cloud.c2{left:53%;top:4%;animation-delay:-3s}
+@keyframes cloudFloat{to{transform:translateX(18px)}}
+.island{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;width:clamp(105px,18vw,155px);height:100px;border-radius:48% 48% 40% 40%;background:linear-gradient(#7ee58a 0 48%,#9c633f 49% 100%);box-shadow:0 13px 0 #714d3e,0 19px 16px #294b4b55;transform:rotateX(12deg);cursor:pointer;border:3px solid #fff;color:#173b3d;font-weight:900;text-shadow:0 1px #fff}
+.island span:first-child{font-size:2.6rem;line-height:1.1}.island small{font-size:.82rem;background:#ffffffd9;padding:3px 8px;border-radius:20px;margin-top:3px}.island:hover{transform:translateY(-7px) rotateX(12deg)}
+.island.i1{left:7%;bottom:18%}.island.i2{left:39%;bottom:34%;background:linear-gradient(#a6e7ff 0 48%,#8b704e 49% 100%)}.island.i3{right:6%;bottom:15%;background:linear-gradient(#a8ed9a 0 48%,#95613c 49% 100%)}
+.bridge{position:absolute;left:26%;bottom:27%;width:18%;height:17px;background:repeating-linear-gradient(90deg,#a66c42 0 13px,#e8bd79 13px 17px);transform:rotate(-13deg);border-radius:9px;box-shadow:0 5px #754c38}
+.pet-stage{display:grid;grid-template-columns:minmax(140px, .8fr) 1.2fr;gap:18px;align-items:center;margin-top:18px;background:#ffffffd9;border:3px solid white;border-radius:24px;padding:16px;box-shadow:0 8px 0 #c7d9dc}
+.pet-display{min-height:175px;display:grid;place-items:center;background:radial-gradient(ellipse,#fff 0 36%,#d9f6ff 37% 70%,transparent 71%);perspective:500px}
+.pet-3d{font-size:7rem;filter:drop-shadow(0 17px 5px #33445555);transform:rotateY(-12deg) rotateX(5deg);animation:petBounce 2.4s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes petBounce{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(5deg)}50%{transform:translateY(-12px) rotateY(12deg) rotateX(5deg)}}
+.pet-info h3{font-size:1.45rem;margin:0 0 6px;color:#51449c}.pet-actions,.pet-choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pet-actions button,.pet-choices button{background:#f0edff;color:#51449c;box-shadow:0 4px 0 #d0c7f5}.pet-choices button.selected{background:#6654b8;color:#fff}.pet-meter{height:12px;background:#e7edf4;border-radius:20px;overflow:hidden;margin:8px 0}.pet-meter span{display:block;height:100%;width:75%;background:linear-gradient(90deg,#69d99c,#ffcf68);border-radius:20px;transition:width .3s}
+.mission-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:16px}.mission{background:#fff;border:2px solid #fff;border-radius:17px;padding:13px;box-shadow:0 5px 0 #c8dfe0}.mission button{background:#e9fff1;color:#23784d;margin-top:8px;width:100%}.adventure-note{text-align:center;font-weight:800;color:#35526d;margin:12px 0 0}
+@media(max-width:600px){.world-scene{min-height:270px}.island{width:100px;height:83px}.island span:first-child{font-size:2.1rem}.island.i1{left:2%;bottom:14%}.island.i2{left:36%;bottom:35%}.island.i3{right:2%;bottom:13%}.bridge{left:24%;width:20%}.pet-stage{grid-template-columns:1fr;text-align:center}.pet-actions,.pet-choices{justify-content:center}.pet-display{min-height:130px}.pet-3d{font-size:6rem}}
+
 </style>
 </head>
 <body>
@@ -57,10 +77,35 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 </div>
 
 <header><div class="logo">🌟 Little Stars</div><nav id="nav">
-<button class="active" data-page="home">Home</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
+<button class="active" data-page="home">Home</button><button data-page="adventure">🗺️ Adventure</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
 </nav><button class="lang" id="langBtn">اردو</button></header>
 <main>
 <section id="home" class="page active"><div class="hero"><div class="icons">🎈 🧸 🎨</div><h1 data-en="Learning is Fun!" data-ur="سیکھنا بہت مزے دار ہے!">Learning is Fun!</h1><p data-en="A happy place to learn letters, numbers, colors, animals and much more. Learn, listen, practise and play!" data-ur="حروف، گنتی، رنگ، جانور اور بہت کچھ سیکھنے کی خوبصورت جگہ۔ سیکھیں، سنیں، مشق کریں اور کھیلیں!">A happy place to learn letters, numbers, colors, animals and much more. Learn, listen, practise and play!</p><div class="pills"><span class="pill">🔤 ABC</span><span class="pill">🔢 1–100</span><span class="pill">🎨 Colors</span><span class="pill">🐯 Animals</span><span class="pill">✏️ Writing</span><span class="pill">🇬🇧 English + اردو</span></div></div><div class="cards" id="homeCards"></div></section>
+<section id="adventure" class="page">
+<div class="adventure-wrap">
+  <div class="adventure-top"><div style="font-size:2.2rem">✨ 🏝️ 🚀</div><h2>Little Stars Adventure World</h2><p>Explore magical islands, learn new things and take care of your own little pet!</p></div>
+  <div class="world-scene" aria-label="Adventure map with three learning islands">
+    <div class="world-sun">☀️</div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="bridge"></div>
+    <button class="island i1" onclick="showPage('alphabet')"><span>🔤</span><small>Letter Island</small></button>
+    <button class="island i2" onclick="showPage('numbers')"><span>🔢</span><small>Number Mountain</small></button>
+    <button class="island i3" onclick="showPage('animals')"><span>🐾</span><small>Animal Jungle</small></button>
+  </div>
+  <div class="pet-stage">
+    <div class="pet-display"><div class="pet-3d" id="petCharacter" onclick="petAction('pat')" role="button" aria-label="Pat your pet">🐼</div></div>
+    <div class="pet-info"><h3 id="petGreeting">Meet your little friend!</h3><div id="petMood">Your pet is happy to see you. Give it some love!</div>
+      <div class="pet-meter"><span id="petMeter"></span></div><div><b id="petMoodLabel">Happiness: 75%</b></div>
+      <div class="pet-choices"><button id="petPanda" onclick="choosePet('panda')">🐼 Panda</button><button id="petBunny" onclick="choosePet('bunny')">🐰 Bunny</button><button id="petDino" onclick="choosePet('dino')">🦖 Dino</button></div>
+      <div class="pet-actions"><button onclick="petAction('feed')">🍎 Feed</button><button onclick="petAction('play')">🎾 Play</button><button onclick="petAction('pat')">💗 Cuddle</button></div>
+    </div>
+  </div>
+  <div class="mission-row">
+    <div class="mission"><b>🔤 Letter Mission</b><p>Visit Letter Island and learn 3 letters.</p><button onclick="showPage('alphabet')">Start mission →</button></div>
+    <div class="mission"><b>🔢 Number Mission</b><p>Visit Number Mountain and count to 10.</p><button onclick="showPage('numbers')">Start mission →</button></div>
+    <div class="mission"><b>🧠 Quiz Mission</b><p>Try a fun quiz and earn a star.</p><button onclick="showPage('quiz');startQuiz('letter')">Play quiz →</button></div>
+  </div>
+  <p class="adventure-note" id="adventureMessage">🌟 Every little step makes you a learning superstar!</p>
+</div>
+</section>
 <section id="alphabet" class="page"><div class="panel"><div class="head"><h2>🔤 Alphabet A to Z</h2><p>Tap a letter to see its word and hear it.</p></div><div class="display" id="letterDisplay"><div class="big">A a</div><div class="emoji">🍎</div><div class="word">Apple</div><button class="primary" onclick="speak('A, Apple')">🔊 Listen</button></div><div class="grid" id="alphabetGrid"></div></div></section>
 <section id="numbers" class="page"><div class="panel"><div class="head"><h2>🔢 Numbers 1 to 100</h2><p>Tap any number to hear its English name.</p></div><div class="display" id="numberDisplay"><div class="big">1</div><div class="word">One</div><button class="primary" onclick="speak('One')">🔊 Listen</button></div><div class="numgrid" id="numberGrid"></div></div></section>
 <section id="colors" class="page"><div class="panel"><div class="head"><h2>🎨 Colors</h2><p>Learn the names of beautiful colors.</p></div><div class="grid" id="colorsGrid"></div></div></section>
@@ -201,7 +246,7 @@ letters.forEach(([l,w,e])=>{let b=document.createElement('button');b.className='
 const small=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 function numberName(n){return n<20?small[n]:n%10===0?tens[n/10]:tens[Math.floor(n/10)]+'-'+small[n%10]}
 for(let n=1;n<=100;n++){let b=document.createElement('button');b.className='num';b.textContent=n;b.onclick=()=>{let w=numberName(n);document.getElementById('numberDisplay').innerHTML=`<div class="big">${n}</div><div class="word">${w}</div><button class="primary" onclick="speak('${w}')">🔊 Listen</button>`;speak(w)};document.getElementById('numberGrid').appendChild(b)}
-const homeTopics=[['🔤','Alphabet A–Z','Learn letters and words','alphabet'],['🔢','Numbers 1–100','Count and listen','numbers'],['🎨','Colors','Discover colors','colors'],['🐾','Animals','Meet animal friends','animals'],['🍉','Fruits','Learn fruit names','fruits'],['🥕','Vegetables','Healthy food words','vegetables'],['🔺','Shapes','Explore shapes','shapes'],['📅','Days & Months','Learn the calendar','days'],['🧍','Body Parts','Learn body words','body'],['🚗','Vehicles','Ways to travel','vehicles'],['🗣️','First Words','Everyday English','words'],['➕','Little Math','Addition and subtraction','math'],['✏️','Writing','Practise tracing','writing'],['🏆','Quiz Games','Test what you know','quiz']];
+const homeTopics=[['🗺️','Adventure World','Explore islands and meet your pet','adventure'],['🔤','Alphabet A–Z','Learn letters and words','alphabet'],['🔢','Numbers 1–100','Count and listen','numbers'],['🎨','Colors','Discover colors','colors'],['🐾','Animals','Meet animal friends','animals'],['🍉','Fruits','Learn fruit names','fruits'],['🥕','Vegetables','Healthy food words','vegetables'],['🔺','Shapes','Explore shapes','shapes'],['📅','Days & Months','Learn the calendar','days'],['🧍','Body Parts','Learn body words','body'],['🚗','Vehicles','Ways to travel','vehicles'],['🗣️','First Words','Everyday English','words'],['➕','Little Math','Addition and subtraction','math'],['✏️','Writing','Practise tracing','writing'],['🏆','Quiz Games','Test what you know','quiz']];
 homeTopics.forEach(([e,t,d,id],i)=>{let c=document.createElement('div');c.className='card '+['pink','blue','yellow','green'][i%4];c.innerHTML=`<h3>${e} ${t}</h3><p>${d}</p><button>Start learning →</button>`;c.querySelector('button').onclick=()=>showPage(id);document.getElementById('homeCards').appendChild(c)});
 let stars=0,quizType='letter',answer='';
 function startQuiz(type){quizType=type;nextQuiz()}
@@ -250,6 +295,7 @@ async function enterChild(id, restore=false){
     const doc=await db.collection('children').doc(id).get();
     if(!doc.exists || doc.data().active===false){localStorage.removeItem(CHILD_SESSION_KEY);showPortal();return}
     activeChild={id,name:doc.data().name||'Student'};
+    if(typeof loadPet==='function') loadPet();
     localStorage.setItem(CHILD_SESSION_KEY,id);
     $('portal').hidden=true;$('learningApp').hidden=false;$('studentPanel').hidden=false;$('adminPanel').hidden=true;
     $('studentWelcome').textContent='🌟 خوش آمدید، '+activeChild.name;
@@ -361,4 +407,18 @@ loadChildNames().then(async()=>{
 });
 
 </script>
+
+<script>
+// Child-specific virtual pet: saved locally per selected child (no Firestore rules or records changed).
+const petKinds={panda:{emoji:'🐼',name:'Panda'},bunny:{emoji:'🐰',name:'Bunny'},dino:{emoji:'🦖',name:'Dino'}};
+let petState={kind:'panda',happiness:75};
+function petStorageKey(){return 'littleStarsPet_'+(activeChild?.id||'guest')}
+function loadPet(){try{const saved=JSON.parse(localStorage.getItem(petStorageKey())||'{}');petState={kind:petKinds[saved.kind]?saved.kind:'panda',happiness:Math.max(0,Math.min(100,Number(saved.happiness??75)))}}catch(e){petState={kind:'panda',happiness:75}};renderPet()}
+function savePet(){try{localStorage.setItem(petStorageKey(),JSON.stringify(petState))}catch(e){}}
+function renderPet(){const pet=petKinds[petState.kind];const el=document.getElementById('petCharacter');if(!el)return;el.textContent=pet.emoji;document.getElementById('petGreeting').textContent=pet.name+' is your best friend!';document.getElementById('petMeter').style.width=petState.happiness+'%';document.getElementById('petMoodLabel').textContent='Happiness: '+petState.happiness+'%';document.querySelectorAll('.pet-choices button').forEach(b=>b.classList.remove('selected'));document.getElementById('pet'+petState.kind[0].toUpperCase()+petState.kind.slice(1)).classList.add('selected');}
+function choosePet(kind){if(!petKinds[kind])return;petState.kind=kind;savePet();renderPet();speak('Hello, I am your new friend!')}
+function petAction(action){const msg=document.getElementById('adventureMessage');if(action==='feed'){petState.happiness=Math.min(100,petState.happiness+12);msg.textContent='🍎 Yum! Your pet loved the snack!';speak('Yummy! Thank you!')}else if(action==='play'){petState.happiness=Math.min(100,petState.happiness+15);msg.textContent='🎾 Wheee! Your pet had fun playing with you!';speak('That was fun!')}else{petState.happiness=Math.min(100,petState.happiness+8);msg.textContent='💗 Your pet feels loved!';speak('I love you too!')}savePet();renderPet()}
+const oldEnterChild=window.enterChild;
+</script>
+
 </body></html>
