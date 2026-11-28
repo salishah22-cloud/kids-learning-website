@@ -40,6 +40,18 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 .mission-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:16px}.mission{background:#fff;border:2px solid #fff;border-radius:17px;padding:13px;box-shadow:0 5px 0 #c8dfe0}.mission button{background:#e9fff1;color:#23784d;margin-top:8px;width:100%}.adventure-note{text-align:center;font-weight:800;color:#35526d;margin:12px 0 0}
 @media(max-width:600px){.world-scene{min-height:270px}.island{width:100px;height:83px}.island span:first-child{font-size:2.1rem}.island.i1{left:2%;bottom:14%}.island.i2{left:36%;bottom:35%}.island.i3{right:2%;bottom:13%}.bridge{left:24%;width:20%}.pet-stage{grid-template-columns:1fr;text-align:center}.pet-actions,.pet-choices{justify-content:center}.pet-display{min-height:130px}.pet-3d{font-size:6rem}}
 
+
+/* My Special World: visual, accessible learning tools */
+.special-shell{background:linear-gradient(145deg,#eaf8ff,#f4edff 55%,#fff6e7);border:3px solid #fff;border-radius:26px;padding:clamp(14px,3vw,26px);box-shadow:0 10px 28px #25324a14}
+.special-hero{text-align:center;padding:8px 8px 20px}.special-hero .mascot{font-size:4.5rem;filter:drop-shadow(0 9px 5px #33445533);animation:petBounce 2.5s infinite}.special-hero h2{font-size:clamp(1.7rem,5vw,2.5rem);color:#51449c;margin:4px}.special-hero p{max-width:720px;margin:8px auto;color:#52647a;line-height:1.6}
+.special-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0 18px}.special-tabs button{min-height:82px;background:#fff;border:2px solid #e8e8f6;box-shadow:0 4px 0 #e4e0f5;font-size:1rem}.special-tabs button span{display:block;font-size:1.8rem;margin-bottom:4px}.special-tabs button.active{background:#6654b8;color:white;border-color:#6654b8}
+.special-panel{display:none;background:#fff;border:2px solid #fff;border-radius:22px;padding:clamp(14px,2.5vw,22px);box-shadow:0 5px 18px #33446612}.special-panel.active{display:block}.special-panel h3{margin:0 0 8px;color:#51449c;font-size:1.45rem}.special-help{color:#617188;line-height:1.55;margin:5px 0 15px}
+.aac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px}.aac-card{min-height:132px;border:3px solid #e9eef8;border-radius:19px;background:#f9fbff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;box-shadow:0 4px 0 #e7ebf4}.aac-card .pic{font-size:2.7rem}.aac-card strong{font-size:1.02rem;text-align:center}.aac-card small{color:#63748a;text-align:center}.aac-card:focus-visible,.special-tabs button:focus-visible{outline:4px solid #f2bd45;outline-offset:2px}
+.message-board{margin-top:16px;background:#effbf5;border:2px dashed #79cba0;border-radius:18px;padding:15px}.message-output{min-height:55px;background:#fff;border-radius:13px;padding:12px;font-size:1.3rem;font-weight:900;text-align:center;overflow-wrap:anywhere}.special-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.special-actions button{background:#6654b8;color:#fff}.special-actions .light{background:#edf2ff;color:#51449c}
+.special-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.special-item{background:#f7f9ff;border:2px solid #e7ebf5;border-radius:17px;padding:13px;text-align:center;min-height:120px}.special-item .pic{font-size:2.5rem}.special-item b{display:block;margin:5px}.special-item button{background:#e9e5ff;color:#51449c;margin-top:5px}
+.special-input{width:100%;border:2px solid #dce3f1;border-radius:13px;padding:13px;font:inherit;font-size:1.1rem;margin:7px 0}.special-progress{font-weight:800;color:#397b5c;margin-top:12px}.special-note{background:#fff8df;border-radius:14px;padding:12px;color:#69551b;line-height:1.55;margin-top:13px}
+@media(max-width:600px){.aac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.special-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.special-hero .mascot{font-size:3.5rem}}
+
 </style>
 </head>
 <body>
@@ -77,7 +89,7 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 </div>
 
 <header><div class="logo">🌟 Little Stars</div><nav id="nav">
-<button class="active" data-page="home">Home</button><button data-page="adventure">🗺️ Adventure</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
+<button class="active" data-page="home">Home</button><button data-page="special">💙 Special World</button><button data-page="adventure">🗺️ Adventure</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
 </nav><button class="lang" id="langBtn">اردو</button></header>
 <main>
 <section id="home" class="page active"><div class="hero"><div class="icons">🎈 🧸 🎨</div><h1 data-en="Learning is Fun!" data-ur="سیکھنا بہت مزے دار ہے!">Learning is Fun!</h1><p data-en="A happy place to learn letters, numbers, colors, animals and much more. Learn, listen, practise and play!" data-ur="حروف، گنتی، رنگ، جانور اور بہت کچھ سیکھنے کی خوبصورت جگہ۔ سیکھیں، سنیں، مشق کریں اور کھیلیں!">A happy place to learn letters, numbers, colors, animals and much more. Learn, listen, practise and play!</p><div class="pills"><span class="pill">🔤 ABC</span><span class="pill">🔢 1–100</span><span class="pill">🎨 Colors</span><span class="pill">🐯 Animals</span><span class="pill">✏️ Writing</span><span class="pill">🇬🇧 English + اردو</span></div></div><div class="cards" id="homeCards"></div></section>
@@ -104,6 +116,35 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
     <div class="mission"><b>🧠 Quiz Mission</b><p>Try a fun quiz and earn a star.</p><button onclick="showPage('quiz');startQuiz('letter')">Play quiz →</button></div>
   </div>
   <p class="adventure-note" id="adventureMessage">🌟 Every little step makes you a learning superstar!</p>
+</div>
+</section>
+<section id="special" class="page">
+<div class="special-shell">
+  <div class="special-hero"><div class="mascot" aria-hidden="true">🤖💙</div><h2>My Special Learning World</h2><p>یہ تمہاری اپنی جگہ ہے۔ تصویریں چنو، اپنی بات بتاؤ، الفاظ سیکھو، لکھو اور کھیل کھیل کر نئی چیزیں دریافت کرو۔ آواز سننا یا بولنا ضروری نہیں۔</p></div>
+  <div class="special-tabs" role="tablist" aria-label="Special learning activities">
+    <button class="active" data-special-tab="talk"><span>💬</span>میری بات</button>
+    <button data-special-tab="urdu"><span>ا ب پ</span>اردو حروف</button>
+    <button data-special-tab="english"><span>🔤</span>English Words</button>
+    <button data-special-tab="bodyfeel"><span>😊</span>جسم اور احساسات</button>
+    <button data-special-tab="science"><span>🔬</span>Little Science</button>
+    <button data-special-tab="maths"><span>🔢</span>آسان ریاضی</button>
+    <button data-special-tab="writing"><span>✍️</span>میری لکھائی</button>
+    <button data-special-tab="sign"><span>🤟</span>اشاروں کی زبان</button>
+  </div>
+  <section class="special-panel active" id="sp-talk">
+    <h3>💬 میری بات — Communication Board</h3><p class="special-help">اپنی ضرورت یا احساس کی تصویر دباؤ۔ تمہارا پیغام نیچے لکھا جائے گا، پھر اسے گھر والوں کو دکھا سکتے ہو۔</p>
+    <div class="aac-grid" id="aacGrid"></div>
+    <div class="message-board"><div style="font-weight:900;margin-bottom:8px">میرا پیغام</div><div class="message-output" id="aacMessage" aria-live="polite">یہاں تمہارا پیغام آئے گا۔</div><div class="special-actions"><button onclick="specialCopyMessage()">📋 پیغام کاپی کرو</button><button class="light" onclick="specialClearMessage()">صاف کرو</button></div></div>
+    <div class="special-note">گھر والے ہر پیغام کو سنجیدگی سے لیں۔ اگر بچہ درد، خوف یا مدد کا اشارہ دے تو فوراً اس کی بات سمجھنے کی کوشش کریں۔</div>
+  </section>
+  <section class="special-panel" id="sp-urdu"><h3>ا ب پ — اردو کے پہلے حروف</h3><p class="special-help">حرف اور تصویر کو دیکھو۔ ایک وقت میں چند حروف کی مشق کرو۔</p><div class="special-grid" id="urduLetters"></div></section>
+  <section class="special-panel" id="sp-english"><h3>🔤 My First English Words</h3><p class="special-help">تصویر دیکھو اور اس کے ساتھ لفظ پہچانو۔</p><div class="special-grid" id="specialEnglish"></div></section>
+  <section class="special-panel" id="sp-bodyfeel"><h3>😊 My Body & Feelings</h3><p class="special-help">اپنے جسم کے حصے اور اپنے احساسات پہچانو۔ بچہ اپنی کیفیت خود منتخب کر سکتا ہے۔</p><div class="special-grid" id="bodyFeelGrid"></div></section>
+  <section class="special-panel" id="sp-science"><h3>🔬 Little Science Lab</h3><p class="special-help">تصویروں اور آسان سرگرمیوں سے دنیا کو سمجھو۔ یہ ابتدائی مشاہداتی سرگرمیاں ہیں۔</p><div class="special-grid" id="scienceGrid"></div><div class="special-note">تجربات ہمیشہ کسی بڑے کی نگرانی میں کرو۔ گرم پانی، بجلی، کیمیکل یا چھوٹی نگلنے والی چیزیں استعمال نہ کرو۔</div></section>
+  <section class="special-panel" id="sp-maths"><h3>🔢 Counting & Easy Maths</h3><p class="special-help">نمبر منتخب کرو اور چیزیں گنو۔</p><div class="special-grid" id="specialNumbers"></div><div class="message-board"><div id="countPrompt" class="message-output">3 سیب گنو 🍎</div><div class="special-actions"><button onclick="specialCountNext()">اگلا سوال</button></div><div id="countFeedback" class="special-progress" aria-live="polite"></div></div></section>
+  <section class="special-panel" id="sp-writing"><h3>✍️ میری لکھائی</h3><p class="special-help">اپنا نام یا کوئی آسان لفظ یہاں لکھو۔ گھر والے اس کے ساتھ مل کر مشق کر سکتے ہیں۔</p><input class="special-input" id="specialNameInput" maxlength="60" placeholder="یہاں اپنا نام لکھو / Type your name"><textarea class="special-input" id="specialSentenceInput" rows="3" maxlength="180" placeholder="اپنا جملہ لکھو / Write a sentence"></textarea><div class="special-actions"><button onclick="specialSaveWriting()">محفوظ کرو</button><button class="light" onclick="specialClearWriting()">صاف کرو</button></div><div id="specialWritingStatus" class="special-progress" aria-live="polite"></div><div class="special-note">یہ تحریر اسی ڈیوائس اور اسی بچے کے براؤزر میں محفوظ ہوگی؛ فی الحال Firebase میں نہیں جائے گی۔</div></section>
+  <section class="special-panel" id="sp-sign"><h3>🤟 Sign Language</h3><p class="special-help">اشاروں کی زبان ایک مکمل زبان ہے۔ درست اشارے ملک اور زبان کے مطابق مختلف ہوتے ہیں۔</p><div class="special-grid"><div class="special-item"><div class="pic">🤝</div><b>پاکستانی اشاروں کی زبان</b><p>Pakistan Sign Language (PSL) کے مستند استاد یا تربیت یافتہ فرد سے اشارے سیکھیں۔</p></div><div class="special-item"><div class="pic">👋</div><b>گھر والوں کی مشق</b><p>گھر کے سب افراد ایک ہی درست اشارہ سیکھیں اور روزمرہ گفتگو میں استعمال کریں۔</p></div><div class="special-item"><div class="pic">📹</div><b>مستند ویڈیوز</b><p>PSL کے مستند تعلیمی ذرائع سے ویڈیوز شامل کریں۔ اندازے سے ہاتھ کے اشارے نہ سکھائیں۔</p></div></div><div class="special-note">اس صفحے میں جان بوجھ کر غیر تصدیق شدہ ہاتھ کے اشارے نہیں بنائے گئے۔ پاکستان میں PSL کے مستند استاد سے اس کے لیے درست مواد منتخب کروائیں۔</div></section>
+  <div class="special-progress" id="specialProgress" aria-live="polite">🌟 ہر چھوٹی کوشش ایک کامیابی ہے۔</div>
 </div>
 </section>
 <section id="alphabet" class="page"><div class="panel"><div class="head"><h2>🔤 Alphabet A to Z</h2><p>Tap a letter to see its word and hear it.</p></div><div class="display" id="letterDisplay"><div class="big">A a</div><div class="emoji">🍎</div><div class="word">Apple</div><button class="primary" onclick="speak('A, Apple')">🔊 Listen</button></div><div class="grid" id="alphabetGrid"></div></div></section>
@@ -246,7 +287,7 @@ letters.forEach(([l,w,e])=>{let b=document.createElement('button');b.className='
 const small=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 function numberName(n){return n<20?small[n]:n%10===0?tens[n/10]:tens[Math.floor(n/10)]+'-'+small[n%10]}
 for(let n=1;n<=100;n++){let b=document.createElement('button');b.className='num';b.textContent=n;b.onclick=()=>{let w=numberName(n);document.getElementById('numberDisplay').innerHTML=`<div class="big">${n}</div><div class="word">${w}</div><button class="primary" onclick="speak('${w}')">🔊 Listen</button>`;speak(w)};document.getElementById('numberGrid').appendChild(b)}
-const homeTopics=[['🗺️','Adventure World','Explore islands and meet your pet','adventure'],['🔤','Alphabet A–Z','Learn letters and words','alphabet'],['🔢','Numbers 1–100','Count and listen','numbers'],['🎨','Colors','Discover colors','colors'],['🐾','Animals','Meet animal friends','animals'],['🍉','Fruits','Learn fruit names','fruits'],['🥕','Vegetables','Healthy food words','vegetables'],['🔺','Shapes','Explore shapes','shapes'],['📅','Days & Months','Learn the calendar','days'],['🧍','Body Parts','Learn body words','body'],['🚗','Vehicles','Ways to travel','vehicles'],['🗣️','First Words','Everyday English','words'],['➕','Little Math','Addition and subtraction','math'],['✏️','Writing','Practise tracing','writing'],['🏆','Quiz Games','Test what you know','quiz']];
+const homeTopics=[['💙','My Special World','Pictures, communication, writing and science','special'],['🗺️','Adventure World','Explore islands and meet your pet','adventure'],['🔤','Alphabet A–Z','Learn letters and words','alphabet'],['🔢','Numbers 1–100','Count and listen','numbers'],['🎨','Colors','Discover colors','colors'],['🐾','Animals','Meet animal friends','animals'],['🍉','Fruits','Learn fruit names','fruits'],['🥕','Vegetables','Healthy food words','vegetables'],['🔺','Shapes','Explore shapes','shapes'],['📅','Days & Months','Learn the calendar','days'],['🧍','Body Parts','Learn body words','body'],['🚗','Vehicles','Ways to travel','vehicles'],['🗣️','First Words','Everyday English','words'],['➕','Little Math','Addition and subtraction','math'],['✏️','Writing','Practise tracing','writing'],['🏆','Quiz Games','Test what you know','quiz']];
 homeTopics.forEach(([e,t,d,id],i)=>{let c=document.createElement('div');c.className='card '+['pink','blue','yellow','green'][i%4];c.innerHTML=`<h3>${e} ${t}</h3><p>${d}</p><button>Start learning →</button>`;c.querySelector('button').onclick=()=>showPage(id);document.getElementById('homeCards').appendChild(c)});
 let stars=0,quizType='letter',answer='';
 function startQuiz(type){quizType=type;nextQuiz()}
@@ -419,6 +460,35 @@ function renderPet(){const pet=petKinds[petState.kind];const el=document.getElem
 function choosePet(kind){if(!petKinds[kind])return;petState.kind=kind;savePet();renderPet();speak('Hello, I am your new friend!')}
 function petAction(action){const msg=document.getElementById('adventureMessage');if(action==='feed'){petState.happiness=Math.min(100,petState.happiness+12);msg.textContent='🍎 Yum! Your pet loved the snack!';speak('Yummy! Thank you!')}else if(action==='play'){petState.happiness=Math.min(100,petState.happiness+15);msg.textContent='🎾 Wheee! Your pet had fun playing with you!';speak('That was fun!')}else{petState.happiness=Math.min(100,petState.happiness+8);msg.textContent='💗 Your pet feels loved!';speak('I love you too!')}savePet();renderPet()}
 const oldEnterChild=window.enterChild;
+</script>
+<script>
+// Accessible Special World. Data is stored locally per selected child; Firebase collections/rules remain untouched.
+(function(){
+ const $s=id=>document.getElementById(id);
+ const needs=[['💧','مجھے پانی چاہیے'],['🍎','مجھے کھانا چاہیے'],['🚻','مجھے واش روم جانا ہے'],['🆘','مجھے مدد چاہیے'],['🤕','مجھے درد ہو رہا ہے'],['😴','میں تھک گیا ہوں'],['😊','میں خوش ہوں'],['😢','میں اداس ہوں'],['😠','مجھے غصہ آ رہا ہے'],['❤️','مجھے یہ پسند ہے'],['🙅','مجھے یہ نہیں چاہیے'],['🏠','مجھے گھر جانا ہے'],['👩‍👦','مجھے امی چاہیے'],['👨‍👦','مجھے ابو چاہیے'],['🎮','میں کھیلنا چاہتا ہوں'],['📚','میں پڑھنا چاہتا ہوں'],['✅','ہاں'],['❌','نہیں'],['⏸️','مجھے وقفہ چاہیے'],['🙏','شکریہ']];
+ let chosen=[]; const storeKey=()=> 'littleStarsSpecial_'+((typeof activeChild!=='undefined' && activeChild && activeChild.id) ? activeChild.id : 'guest');
+ function loadSaved(){try{return JSON.parse(localStorage.getItem(storeKey())||'{}')}catch(e){return {}}}
+ function saveSaved(data){try{localStorage.setItem(storeKey(),JSON.stringify(data))}catch(e){}}
+ function renderAAC(){const root=$s('aacGrid');if(!root)return;root.innerHTML='';needs.forEach(([emoji,label])=>{const b=document.createElement('button');b.className='aac-card';b.type='button';b.innerHTML=`<span class="pic">${emoji}</span><strong>${label}</strong>`;b.addEventListener('click',()=>{chosen.push(label);$s('aacMessage').textContent=chosen.join('، ');const d=loadSaved();d.lastMessage=chosen.join('، ');saveSaved(d)});root.appendChild(b)})}
+ window.specialClearMessage=()=>{chosen=[];$s('aacMessage').textContent='یہاں تمہارا پیغام آئے گا۔'};
+ window.specialCopyMessage=()=>{const t=$s('aacMessage').textContent;if(!t||t==='یہاں تمہارا پیغام آئے گا۔')return; if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(()=>{$s('specialProgress').textContent='پیغام کاپی ہو گیا۔'}).catch(()=>{$s('specialProgress').textContent='پیغام منتخب کرکے کاپی کریں۔'})}else{$s('specialProgress').textContent='پیغام منتخب کرکے کاپی کریں۔'}};
+ const urdu=[['ا','انار','🍎'],['ب','بکری','🐐'],['پ','پتنگ','🪁'],['ت','تتلی','🦋'],['ٹ','ٹماٹر','🍅'],['ث','ثمر','🍇'],['ج','جہاز','✈️'],['چ','چاند','🌙'],['ح','ہاتھی','🐘'],['خ','خرگوش','🐰'],['د','درخت','🌳'],['ر','رنگ','🎨']];
+ function makeItems(id,items){const root=$s(id);if(!root)return;root.innerHTML='';items.forEach(([pic,title,sub])=>{const d=document.createElement('div');d.className='special-item';d.innerHTML=`<div class="pic">${pic}</div><b>${title}</b><div>${sub||''}</div>`;root.appendChild(d)})}
+ makeItems('urduLetters',urdu.map(x=>[x[0],x[1],x[2]]));
+ makeItems('specialEnglish',[['🍎','Apple','سیب'],['⚽','Ball','گیند'],['🐱','Cat','بلی'],['🐶','Dog','کتا'],['💧','Water','پانی'],['📘','Book','کتاب'],['🏠','House','گھر'],['🌞','Sun','سورج'],['🌙','Moon','چاند'],['🍌','Banana','کیلا'],['🚗','Car','گاڑی'],['🌸','Flower','پھول']]);
+ makeItems('bodyFeelGrid',[['👀','آنکھیں','Eyes'],['👂','کان','Ears'],['👃','ناک','Nose'],['✋','ہاتھ','Hands'],['🦶','پاؤں','Feet'],['😊','خوش','Happy'],['😢','اداس','Sad'],['😠','غصہ','Angry'],['😨','خوف زدہ','Scared'],['😴','تھکا ہوا','Tired'],['🤒','بیمار','Sick'],['❤️','محبت','Love']]);
+ makeItems('scienceGrid',[['🌱','پودے کی زندگی','بیج → پودا → پھول'],['💧','پانی','مائع پانی اور برف'],['☀️','دن اور رات','سورج اور زمین'],['🧲','مقناطیس','کون سی چیز چپکتی ہے؟'],['🌧️','بارش','بادل اور پانی'],['🦋','تتلی','انڈا → سنڈی → تتلی'],['🌑','سایہ','روشنی کے سامنے چیز رکھو'],['🪨','چیزوں کی بناوٹ','نرم، سخت، کھردرا']]);
+ const nums=$s('specialNumbers');if(nums){for(let n=1;n<=10;n++){const b=document.createElement('button');b.className='aac-card';b.innerHTML=`<span class="pic">${['','🍎','🍎🍎','🍎🍎🍎','🍎🍎🍎🍎','🍎🍎🍎🍎🍎'][Math.min(n,5)]||'⭐'}</span><strong>${n}</strong>`;b.onclick=()=>{$s('countPrompt').textContent=n+' چیزیں گنو';$s('countFeedback').textContent='تم نے '+n+' منتخب کیا۔ اب اتنی چیزیں گنو!'};nums.appendChild(b)}}
+ let countN=1;window.specialCountNext=()=>{countN=countN%10+1;$s('countPrompt').textContent=countN+' چیزیں گنو';$s('countFeedback').textContent='اشارے سے یا انگلیوں پر گن کر جواب دو۔'};
+ window.specialSaveWriting=()=>{const d=loadSaved();d.name=$s('specialNameInput').value;d.sentence=$s('specialSentenceInput').value;saveSaved(d);$s('specialWritingStatus').textContent='تمہاری تحریر اس ڈیوائس پر محفوظ ہو گئی۔'};
+ window.specialClearWriting=()=>{$s('specialNameInput').value='';$s('specialSentenceInput').value='';$s('specialWritingStatus').textContent='';};
+ function restore(){const d=loadSaved();if(d.lastMessage){chosen=d.lastMessage.split('، ');$s('aacMessage').textContent=d.lastMessage}if(d.name)$s('specialNameInput').value=d.name;if(d.sentence)$s('specialSentenceInput').value=d.sentence}
+ document.querySelectorAll('[data-special-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-special-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.special-panel').forEach(x=>x.classList.toggle('active',x.id==='sp-'+btn.dataset.specialTab))}));
+ renderAAC();restore();
+ const originalEnter=window.enterChild;
+ // Restore child-specific data when a child signs in, without changing Firebase authentication.
+ document.addEventListener('click',e=>{if(e.target?.id==='studentEnter'){setTimeout(restore,700)}});
+})();
 </script>
 
 </body></html>
