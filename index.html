@@ -47,6 +47,15 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 </div>
 <div id="learningApp" hidden>
 
+<div id="studentPanel" class="portal-drawer" hidden>
+  <div class="portal-drawer-head">
+    <div><strong id="studentWelcome">Welcome!</strong><div id="studentStats" class="portal-note"></div></div>
+    <div><button id="hideStudentTasks" class="portal-small">سبق کھولنے کے لیے بند کریں ✕</button> <button id="studentLogout" class="portal-small">Logout</button></div>
+  </div>
+  <h2>آپ کے Learning Tasks</h2>
+  <div id="studentTasks" class="portal-task-list"></div>
+</div>
+
 <header><div class="logo">🌟 Little Stars</div><nav id="nav">
 <button class="active" data-page="home">Home</button><button data-page="alphabet">A–Z</button><button data-page="numbers">1–100</button><button data-page="colors">Colors</button><button data-page="animals">Animals</button><button data-page="fruits">Fruits</button><button data-page="vegetables">Vegetables</button><button data-page="shapes">Shapes</button><button data-page="days">Days & Months</button><button data-page="body">Body</button><button data-page="vehicles">Vehicles</button><button data-page="words">First Words</button><button data-page="math">Math</button><button data-page="writing">Writing</button><button data-page="quiz">Quiz</button>
 </nav><button class="lang" id="langBtn">اردو</button></header>
@@ -67,14 +76,7 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 <section id="writing" class="page"><div class="panel"><div class="head"><h2>✏️ Writing Practice</h2><p>Choose a letter or number, then trace it with your mouse or finger.</p></div><div class="actions"><button class="secondary" onclick="setTrace('A')">A</button><button class="secondary" onclick="setTrace('B')">B</button><button class="secondary" onclick="setTrace('C')">C</button><button class="secondary" onclick="setTrace('D')">D</button><button class="secondary" onclick="setTrace('1')">1</button><button class="secondary" onclick="setTrace('2')">2</button><button class="secondary" onclick="setTrace('3')">3</button><button class="secondary" onclick="setTrace('4')">4</button></div><div class="display trace"><div class="big" id="tracePrompt">A</div><b>Trace this below 👇</b></div><canvas id="pad" width="900" height="260"></canvas><div class="actions"><button class="primary" onclick="clearPad()">Clear board</button><button class="good" onclick="speak('Well done! Keep practising!')">🔊 Well done</button></div></div></section>
 <section id="quiz" class="page"><div class="panel quiz"><div class="head"><h2>🧠 Learning Quiz</h2><p>Choose a topic, answer questions and collect stars!</p></div><div class="actions"><button class="secondary" onclick="startQuiz('letter')">🔤 Letters</button><button class="secondary" onclick="startQuiz('number')">🔢 Numbers</button><button class="secondary" onclick="startQuiz('animal')">🐾 Animals</button><button class="secondary" onclick="startQuiz('fruit')">🍎 Fruits</button><button class="secondary" onclick="startQuiz('color')">🎨 Colors</button></div><div class="question" id="question">Choose a quiz to start!</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="score" id="score">⭐ Stars: 0</div><div class="actions"><button class="primary" onclick="nextQuiz()">Next question →</button></div></div></section>
 </main><footer>Made with 💜 for curious little learners · Free to use</footer>
-<div id="studentPanel" class="portal-drawer" hidden>
-  <div class="portal-drawer-head">
-    <div><strong id="studentWelcome">Welcome!</strong><div id="studentStats" class="portal-note"></div></div>
-    <button id="studentLogout" class="portal-small">Logout</button>
-  </div>
-  <h2>آپ کے Learning Tasks</h2>
-  <div id="studentTasks" class="portal-task-list"></div>
-</div>
+<button id="reopenStudentTasks" class="portal-reopen" hidden>📚 میرے Tasks</button>
 <div id="adminPanel" class="portal-drawer" hidden>
   <div class="portal-drawer-head"><strong>Admin Dashboard</strong><button id="adminLogout" class="portal-small">Logout</button></div>
   <div class="portal-admin-grid">
@@ -115,13 +117,26 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 .portal-link{background:transparent;color:#6654b8;text-decoration:underline}.portal-note{font-size:.88rem;color:#718096}
 .portal-drawer{position:fixed;z-index:20;right:16px;top:16px;bottom:16px;width:min(560px,calc(100vw - 32px));overflow:auto;background:#fff;border:2px solid #e8ecf4;border-radius:22px;padding:20px;box-shadow:0 12px 45px #17243c35}
 .portal-drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e8ecf4;padding-bottom:14px;margin-bottom:14px}
-.portal-small{background:#edf7ff;color:#356d9d}.portal-task-list{display:grid;gap:10px;margin:12px 0}
+.portal-small{background:#edf7ff;color:#356d9d}.portal-reopen{position:fixed;z-index:19;right:16px;bottom:16px;background:#6654b8;color:white;border-radius:999px;padding:13px 18px;box-shadow:0 5px 18px #26334a35}.portal-task-list{display:grid;gap:10px;margin:12px 0}
 .portal-task{background:#f7f8ff;border:1px solid #e8ecf4;border-radius:14px;padding:13px}
 .portal-task h4{margin:0 0 5px}.portal-task p{margin:5px 0;color:#68758a}
 .portal-task button{margin:5px 5px 0 0}.portal-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .portal-section{background:#fbfcff;border:1px solid #e8ecf4;border-radius:16px;padding:14px;margin:12px 0}
 .portal-section h3{margin:0 0 10px}.portal-count{background:#fff0f5;border-radius:20px;padding:3px 9px}
-@media(max-width:600px){.portal-admin-grid{grid-template-columns:1fr}.portal-card{padding:22px}}
+@media(max-width:600px){
+      .portal-admin-grid{grid-template-columns:1fr}
+      .portal-card{padding:22px}
+      #studentPanel.portal-drawer{
+        position:relative; inset:auto; right:auto; top:auto; bottom:auto;
+        width:auto; max-height:none; overflow:visible; margin:10px 10px 18px;
+        border-radius:18px; padding:14px; box-shadow:0 4px 18px #17243c18;
+      }
+      #studentPanel .portal-task-list{grid-template-columns:1fr}
+      #studentPanel .portal-task{padding:12px}
+      #studentPanel .portal-primary{width:100%}
+      #reopenStudentTasks{right:12px;bottom:14px}
+      header{position:relative}
+    }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -182,7 +197,7 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function portalMessage(message){ $('loginMessage').textContent = message; }
 function stopListeners(){ [stopStudentTasks,stopChildren,stopTasks,stopRequests].forEach(fn=>{if(fn)fn()}); stopStudentTasks=stopChildren=stopTasks=stopRequests=null; }
-function showPortal(){ $('portal').hidden=false; $('learningApp').hidden=true; $('studentPanel').hidden=true; $('adminPanel').hidden=true; }
+function showPortal(){ $('portal').hidden=false; $('learningApp').hidden=true; $('studentPanel').hidden=true; $('adminPanel').hidden=true; $('reopenStudentTasks').hidden=true; }
 async function loadChildNames(){
   try {
     if (!auth.currentUser) await auth.signInAnonymously();
@@ -213,7 +228,7 @@ function watchStudentTasks(){
     snap.forEach(doc=>{
       const t=doc.data(), div=document.createElement('div');div.className='portal-task';
       div.innerHTML=`<h4>${esc(t.title)}</h4><p>${esc(t.category||'Learning')} · ${Number(t.points||0)} ⭐</p><p>${esc(t.description||'')}</p><button class="portal-small" data-open="${esc(t.category||t.title)}">سبق کھولیں</button><button class="portal-primary" data-submit="${doc.id}">کام مکمل ہونے پر جمع کریں</button>`;
-      div.querySelector('[data-open]').onclick=()=>{const key=(t.category||t.title||'').toLowerCase();const map=[['alphabet','alphabet'],['abc','alphabet'],['number','numbers'],['color','colors'],['animal','animals'],['fruit','fruits'],['vegetable','vegetables'],['shape','shapes'],['day','days'],['body','body'],['vehicle','vehicles'],['word','words'],['math','math'],['writing','writing'],['game','quiz'],['quiz','quiz']];const found=map.find(([k])=>key.includes(k));showPage(found?found[1]:'home');};
+      div.querySelector('[data-open]').onclick=()=>{const key=(t.category||t.title||'').toLowerCase();const map=[['alphabet','alphabet'],['abc','alphabet'],['number','numbers'],['color','colors'],['animal','animals'],['fruit','fruits'],['vegetable','vegetables'],['shape','shapes'],['day','days'],['body','body'],['vehicle','vehicles'],['word','words'],['math','math'],['writing','writing'],['game','quiz'],['quiz','quiz']];const found=map.find(([k])=>key.includes(k));const page=found?found[1]:'home';showPage(page);$('studentPanel').hidden=true;$('reopenStudentTasks').hidden=false;if(page==='quiz'){startQuiz('letter');}};
       div.querySelector('[data-submit]').onclick=()=>submitCompletion(doc.id,t.title||'Task');
       box.appendChild(div);
     });
@@ -225,13 +240,15 @@ function watchStudentTasks(){
 }
 async function submitCompletion(taskId,taskTitle){
   try{
-    const existing=await db.collection('completionRequests').where('studentId','==',activeChild.id).where('taskId','==',taskId).where('status','==','pending').get();
-    if(!existing.empty){alert('آپ کی اس Task کی درخواست پہلے ہی Admin کے پاس موجود ہے۔');return}
+    // Students can create requests but cannot read the admin-only requests collection.
+    // Skip the student-side duplicate query and submit the pending request directly.
     await db.collection('completionRequests').add({studentId:activeChild.id,studentName:activeChild.name,taskId,taskTitle,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     alert('آپ کی درخواست Admin کو بھیج دی گئی ہے۔ منظوری کے بعد Stars ملیں گے۔');
   }catch(e){alert('درخواست جمع نہیں ہو سکی: '+e.message)}
 }
-$('studentLogout').onclick=async()=>{stopListeners();activeChild=null;await auth.signOut();showPortal();await loadChildNames()};
+$('studentLogout').onclick=async()=>{stopListeners();activeChild=null;$('reopenStudentTasks').hidden=true;await auth.signOut();showPortal();await loadChildNames()};
+$('reopenStudentTasks').onclick=()=>{$('studentPanel').hidden=false;$('reopenStudentTasks').hidden=true;window.scrollTo({top:0,behavior:'smooth'});};
+$('hideStudentTasks').onclick=()=>{$('studentPanel').hidden=true;$('reopenStudentTasks').hidden=false;};
 $('adminEnter').onclick=async()=>{
   const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
   try{await auth.signInWithEmailAndPassword(email,password);$('portal').hidden=true;$('learningApp').hidden=false;$('adminPanel').hidden=false;$('studentPanel').hidden=true;startAdminDashboard();}
