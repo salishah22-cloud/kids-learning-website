@@ -50,7 +50,7 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 <div id="studentPanel" class="portal-drawer" hidden>
   <div class="portal-drawer-head">
     <div><strong id="studentWelcome">Welcome!</strong><div id="studentStats" class="portal-note"></div></div>
-    <div><button id="hideStudentTasks" class="portal-small">سبق کھولنے کے لیے بند کریں ✕</button> <button id="studentLogout" class="portal-small">Logout</button></div>
+    <div><button id="hideStudentTasks" class="portal-small">سبق کھولنے کے لیے بند کریں <span class="close-mark">✕</span></button> <button id="studentLogout" class="portal-small">Logout</button></div>
   </div>
   <h2>آپ کے Learning Tasks</h2>
   <div id="studentTasks" class="portal-task-list"></div>
@@ -117,7 +117,8 @@ footer{text-align:center;color:#78859a;padding:22px;font-size:.9rem}
 .portal-link{background:transparent;color:#6654b8;text-decoration:underline}.portal-note{font-size:.88rem;color:#718096}
 .portal-drawer{position:fixed;z-index:20;right:16px;top:16px;bottom:16px;width:min(560px,calc(100vw - 32px));overflow:auto;background:#fff;border:2px solid #e8ecf4;border-radius:22px;padding:20px;box-shadow:0 12px 45px #17243c35}
 .portal-drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e8ecf4;padding-bottom:14px;margin-bottom:14px}
-.portal-small{background:#edf7ff;color:#356d9d}.portal-reopen{position:fixed;z-index:19;right:16px;bottom:16px;background:#6654b8;color:white;border-radius:999px;padding:13px 18px;box-shadow:0 5px 18px #26334a35}.portal-task-list{display:grid;gap:10px;margin:12px 0}
+.portal-small{background:#edf7ff;color:#356d9d}
+.close-mark{font-size:48px;font-weight:1000;color:#ff0000;margin-left:12px;vertical-align:middle;line-height:1;display:inline-block}.portal-reopen{position:fixed;z-index:19;right:16px;bottom:16px;background:#6654b8;color:white;border-radius:999px;padding:13px 18px;box-shadow:0 5px 18px #26334a35}.portal-task-list{display:grid;gap:10px;margin:12px 0}
 .portal-task{background:#f7f8ff;border:1px solid #e8ecf4;border-radius:14px;padding:13px}
 .portal-task h4{margin:0 0 5px}.portal-task p{margin:5px 0;color:#68758a}
 .portal-task button{margin:5px 5px 0 0}.portal-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
