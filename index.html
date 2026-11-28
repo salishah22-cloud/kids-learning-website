@@ -158,7 +158,21 @@ vehicles:[['Car','🚗','گاڑی'],['Bus','🚌','بس'],['Train','🚆','ٹر�
 words:[['Hello','👋','سلام'],['Please','🙏','براہ کرم'],['Thank you','💝','شکریہ'],['Good morning','🌞','صبح بخیر'],['Book','📘','کتاب'],['Pencil','✏️','پنسل'],['School','🏫','اسکول'],['Water','💧','پانی'],['House','🏠','گھر'],['Friend','🧑‍🤝‍🧑','دوست']]
 };
 const months=sets.months;
-function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
+function speak(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'en-US';
+  u.rate = 0.88;
+  u.pitch = 1.08;
+  const voices = speechSynthesis.getVoices();
+  // Prefer a female-sounding US English voice when the device/browser provides one.
+  const usVoices = voices.filter(v => /^en-US$/i.test(v.lang) || /^en[-_]US/i.test(v.lang));
+  const femaleUS = usVoices.find(v => /female|woman|samantha|victoria|ava|susan|zira|jenny|aria|michelle/i.test(v.name));
+  const chosen = femaleUS || usVoices[0] || voices.find(v => /^en/i.test(v.lang));
+  if (chosen) u.voice = chosen;
+  speechSynthesis.speak(u);
+}
 function showPage(id, push=true){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
