@@ -392,10 +392,13 @@ html[lang=ur] .hero p.lead{line-height:1.9}
     <h1 data-i18n="portal_title">Welcome, Little Star!</h1>
     <p data-i18n="portal_sub">Choose your name and start your learning journey.</p>
     <div id="studentLogin">
-      <label for="studentSelect" data-i18n="portal_name_label">Child's name</label>
-      <select id="studentSelect"><option value="" data-i18n="portal_loading">Loading names…</option></select>
+      <label for="childCode" data-i18n="portal_code">Your Star Code</label>
+      <input id="childCode" type="text" inputmode="text" autocomplete="username" autocapitalize="characters" spellcheck="false" maxlength="12" data-i18n-ph="portal_code_ph" placeholder="STAR-XXXXX">
+      <label for="childPin" data-i18n="portal_pin">Your secret PIN</label>
+      <input id="childPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" pattern="[0-9]*" data-i18n-ph="portal_pin_ph" placeholder="••••••">
       <button class="portal-primary" id="studentEnter" data-i18n="portal_enter">Enter as a child</button>
-      <p class="portal-note" data-i18n="portal_missing">If your name is not in the list, please ask the admin.</p>
+      <p id="childMessage" class="portal-note" role="alert"></p>
+      <p class="portal-note" data-i18n="portal_help">Ask a grown-up for your Star Code and PIN.</p>
     </div>
     <button class="portal-link" id="showAdmin" data-i18n="portal_admin">Admin Dashboard</button>
     <div id="adminLogin" hidden>
@@ -647,6 +650,7 @@ html[lang=ur] .hero p.lead{line-height:1.9}
 
 <div id="adminPanel" class="portal-drawer" hidden>
   <div class="portal-drawer-head"><strong data-i18n="admin_title">Admin Dashboard</strong><button id="adminLogout" class="portal-small" data-i18n="logout">Logout</button></div>
+  <div id="adminCreds" class="note-box" role="status" hidden></div>
   <div class="portal-admin-grid">
     <section class="portal-section">
       <h3 data-i18n="admin_add_child">Add a child</h3>
@@ -972,6 +976,26 @@ const D={
  q_urdu_start:['{e} {w} — which letter does it start with?','{e} {w} — یہ کس حرف سے شروع ہوتا ہے؟'],
  q_count:['How many are there? {e}','یہاں کتنے ہیں؟ {e}'],
  q_missing:['What number goes in the box? {t}','ڈبے میں کون سا نمبر آئے گا؟ {t}'],
+ portal_code:["Your Star Code","آپ کا اسٹار کوڈ"],
+ portal_pin:["Your secret PIN","آپ کا خفیہ پن"],
+ portal_code_ph:["STAR-XXXXX","STAR-XXXXX"],
+ portal_pin_ph:["6 numbers","6 ہندسے"],
+ portal_help:["Ask a grown-up for your Star Code and PIN.","اپنا اسٹار کوڈ اور پن کسی بڑے سے پوچھیں۔"],
+ login_need:["Please type your Star Code and your 6-number PIN.","براہِ کرم اپنا اسٹار کوڈ اور 6 ہندسوں کا پن لکھیں۔"],
+ child_login_fail:["That Star Code or PIN is not right. Please try again or ask a grown-up.","اسٹار کوڈ یا پن درست نہیں۔ دوبارہ کوشش کریں یا کسی بڑے سے پوچھیں۔"],
+ too_many:["Too many tries. Please wait a little and ask a grown-up.","بہت زیادہ کوششیں ہو گئیں۔ تھوڑا انتظار کریں اور کسی بڑے سے کہیں۔"],
+ not_admin:["This account is not an administrator.","یہ اکاؤنٹ ایڈمن نہیں ہے۔"],
+ creds_title:["Login for {name} — write this down now","{name} کا لاگ اِن — ابھی لکھ لیں"],
+ creds_code:["Star Code:","اسٹار کوڈ:"],
+ creds_pin:["PIN:","پن:"],
+ creds_note:["The PIN is shown only once and cannot be looked up later. If it is lost, use \"Reset login\".","پن صرف ایک بار دکھایا جاتا ہے اور بعد میں دیکھا نہیں جا سکتا۔ گم ہو جائے تو \"لاگ اِن دوبارہ بنائیں\" استعمال کریں۔"],
+ creds_hide:["I wrote it down","میں نے لکھ لیا"],
+ admin_create_login:["Create login","لاگ اِن بنائیں"],
+ admin_reset_login:["Reset login","لاگ اِن دوبارہ بنائیں"],
+ admin_deactivate:["Deactivate","غیر فعال کریں"],
+ admin_activate:["Activate","فعال کریں"],
+ admin_no_login:["No secure login yet","ابھی محفوظ لاگ اِن نہیں"],
+ confirm_reset:["Create a NEW Star Code and PIN for this child? The old ones will stop working. Points are kept.","اس بچے کے لیے نیا اسٹار کوڈ اور پن بنائیں؟ پرانے کام کرنا بند کر دیں گے۔ پوائنٹس محفوظ رہیں گے۔"],
  q_eng_start:['Which letter is for {w} {e}?','{w} {e} کس حرف سے شروع ہوتا ہے؟']
 };
 const T={en:{},ur:{}};
@@ -1600,10 +1624,13 @@ onLang(renderAllDynamic);
 function refreshProgressViews(){renderDaily();renderRewards()}
 newMath();
 
-/* ================= Firebase: portal, child session, tasks, admin =================
-   Configuration, collections and fields are exactly as in the original build.
-   Changes: messages are bilingual; logout also clears the saved child id (privacy on shared devices);
-   the page degrades gracefully if the Firebase scripts cannot load. */
+/* ================= Firebase: secure child login, tasks, admin =================
+   SECURITY MODEL (enforced by firestore.rules, NOT by this page):
+   - Children sign in with a Star Code + 6-digit PIN. Each child is a Firebase Auth email/password account;
+     Firebase hashes the PIN server-side and rate-limits attempts. The PIN is never stored by this site.
+   - There is NO public list of children and NO anonymous sign-in.
+   - Admins are Firebase Auth users who also have a document admins/{uid} (created by the owner in the console).
+   Everything below is only the user interface for those controls. */
 const firebaseConfig = {
   apiKey: "AIzaSyAqtacxVmcIXxTqX65SzqIQpUB72sgeOg4",
   authDomain: "little-stars-learning.firebaseapp.com",
@@ -1613,54 +1640,47 @@ const firebaseConfig = {
   appId: "1:42442348125:web:f59c00dc4ee82062f29fb4",
   measurementId: "G-C659XD3VEE"
 };
-let auth=null,db=null,fbReady=false;
+let auth=null,db=null,fbReady=false,persistReady=Promise.resolve();
 try{
   if(typeof firebase==='undefined')throw new Error('firebase sdk not loaded');
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   auth=firebase.auth();db=firebase.firestore();fbReady=true;
+  // Session-only persistence: closing the tab/browser signs the person out (safer on shared devices).
+  try{persistReady=auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(e){console.error(e)}
 }catch(e){console.error(e)}
-const CHILD_SESSION_KEY='littleStarsActiveChildId';
+try{localStorage.removeItem('littleStarsActiveChildId')}catch(e){}  // purge the id the old version remembered
+const CHILD_DOMAIN='child.littlestars.invalid';   // child accounts are <code>@this-domain (never a real mailbox)
+const CODE_CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let stopStudentTasks=null,stopStudentDoc=null,stopChildren=null,stopTasks=null,stopRequests=null;
-let namesState='loading';      // loading | ok | none | fail   (so the dropdown can be re-translated)
-let namesCache=[];
 let lastStats=null,lastTasks=null;
+let adminData={children:[],tasks:[],requests:[]};
 
 function portalMessage(message){$('loginMessage').textContent=message}
+function childMessage(message){$('childMessage').textContent=message}
 function stopListeners(){[stopStudentTasks,stopStudentDoc,stopChildren,stopTasks,stopRequests].forEach(fn=>{if(fn)fn()});stopStudentTasks=stopStudentDoc=stopChildren=stopTasks=stopRequests=null}
-function showPortal(){$('adminLogin').hidden=true;$('studentLogin').hidden=false;$('showAdmin').hidden=false;portalMessage('');$('portal').hidden=false;$('learningApp').hidden=true;$('studentPanel').hidden=true;$('adminPanel').hidden=true;$('reopenStudentTasks').hidden=true;document.body.classList.remove('in-app')}
-
-function renderNames(){
-  const select=$('studentSelect');const keep=select.value;
-  if(namesState==='loading'){select.innerHTML='<option value="">'+esc(t('portal_loading'))+'</option>';return}
-  if(namesState==='fail'){select.innerHTML='<option value="">'+esc(t('names_fail'))+'</option>';return}
-  if(namesState==='none'){select.innerHTML='<option value="">'+esc(t('names_none'))+'</option>';return}
-  select.innerHTML='<option value="">'+esc(t('names_select'))+'</option>';
-  namesCache.forEach(n=>{const op=document.createElement('option');op.value=n.id;op.textContent=n.name||t('unnamed');select.appendChild(op)});
-  if(keep)select.value=keep;
+function showPortal(){
+  $('adminLogin').hidden=true;$('studentLogin').hidden=false;$('showAdmin').hidden=false;portalMessage('');childMessage('');
+  $('childPin').value='';$('adminPassword').value='';
+  $('portal').hidden=false;$('learningApp').hidden=true;$('studentPanel').hidden=true;$('adminPanel').hidden=true;$('reopenStudentTasks').hidden=true;$('adminCreds').hidden=true;$('adminCreds').textContent='';
+  document.body.classList.remove('in-app');
 }
-async function loadChildNames(){
-  if(!fbReady){namesState='fail';renderNames();portalMessage(t('no_firebase'));return}
-  try{
-    if(!auth.currentUser)await auth.signInAnonymously();
-    const snap=await db.collection('children').where('active','==',true).get();
-    namesCache=[];snap.forEach(doc=>{namesCache.push({id:doc.id,name:doc.data().name})});
-    namesState=namesCache.length?'ok':'none';
-  }catch(e){namesState='fail';console.error(e)}
-  renderNames();
-}
-$('showAdmin').onclick=()=>{$('studentLogin').hidden=true;$('showAdmin').hidden=true;$('adminLogin').hidden=false};
-$('backToStudent').onclick=()=>{$('adminLogin').hidden=true;$('studentLogin').hidden=false;$('showAdmin').hidden=false;portalMessage('')};
+/* ---------- code / PIN helpers ---------- */
+function randInt(n){const a=new Uint32Array(1);const lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
+function genCode(){let c='';for(let i=0;i<5;i++)c+=CODE_CHARS[randInt(CODE_CHARS.length)];return 'STAR-'+c}
+function genPin(){let p='';for(let i=0;i<6;i++)p+=String(randInt(10));return p}
+function normalizeCode(input){let n=String(input||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(n.length===5)n='STAR'+n;return n}
+function childEmail(code){return normalizeCode(code).toLowerCase()+'@'+CHILD_DOMAIN}
+function isChildUser(u){return !!(u&&u.email&&u.email.endsWith('@'+CHILD_DOMAIN))}
+async function isAdminUser(u){try{return !!u&&(await db.collection('admins').doc(u.uid).get()).exists}catch(e){return false}}
 
-async function enterChild(id,restore=false){
+/* ---------- child session ---------- */
+async function enterChild(uid,restore=false){
   try{
-    if(auth.currentUser&&!auth.currentUser.isAnonymous)await auth.signOut();
-    if(!auth.currentUser)await auth.signInAnonymously();
-    const doc=await db.collection('children').doc(id).get();
-    if(!doc.exists||doc.data().active===false){try{localStorage.removeItem(CHILD_SESSION_KEY)}catch(e){}showPortal();return}
-    activeChild={id,name:doc.data().name||'Student'};
+    const doc=await db.collection('children').doc(uid).get();
+    if(!doc.exists||doc.data().active===false)return false;
+    activeChild={id:uid,name:doc.data().name||'Student'};
     childLive={points:null,completed:null};
     if(typeof loadPet==='function')loadPet();
-    try{localStorage.setItem(CHILD_SESSION_KEY,id)}catch(e){}
     $('portal').hidden=true;$('learningApp').hidden=false;$('studentPanel').hidden=false;$('adminPanel').hidden=true;
     document.body.classList.add('in-app');
     renderWelcome();
@@ -1673,18 +1693,32 @@ async function enterChild(id,restore=false){
     if(typeof restoreSpecial==='function')restoreSpecial();
     refreshProgressViews();
     if(!history.state||history.state.littleStars!=='child'){history.pushState({littleStars:'child',page:'home'},'',location.pathname+location.search)}
-  }catch(e){if(!restore)alert(t('enter_fail')+e.message);console.error(e)}
+    return true;
+  }catch(e){console.error(e);return false}
 }
 function renderWelcome(){
   if(activeChild)$('studentWelcome').innerHTML=esc(t('welcome',{name:'@@N@@'})).replace('@@N@@','<bdi>'+esc(activeChild.name)+'</bdi>');
   if(lastStats)$('studentStats').textContent=t('stats',{p:lastStats.p,c:lastStats.c});
 }
+$('showAdmin').onclick=()=>{$('studentLogin').hidden=true;$('showAdmin').hidden=true;$('adminLogin').hidden=false;childMessage('')};
+$('backToStudent').onclick=()=>{$('adminLogin').hidden=true;$('studentLogin').hidden=false;$('showAdmin').hidden=false;portalMessage('')};
 $('studentEnter').onclick=async()=>{
-  const id=$('studentSelect').value;
-  if(!fbReady){alert(t('no_firebase'));return}
-  if(!id){alert(t('pick_name'));return}
-  await enterChild(id,false);
+  if(!fbReady){childMessage(t('no_firebase'));return}
+  const code=normalizeCode($('childCode').value),pin=$('childPin').value.trim();
+  if(code.length!==9||!/^\d{6}$/.test(pin)){childMessage(t('login_need'));return}
+  childMessage('');$('studentEnter').disabled=true;
+  try{
+    await persistReady.catch(()=>{});
+    const cred=await auth.signInWithEmailAndPassword(childEmail(code),pin);
+    const ok=isChildUser(cred.user)&&await enterChild(cred.user.uid,false);
+    if(!ok){try{await auth.signOut()}catch(e){}childMessage(t('child_login_fail'))}
+  }catch(e){
+    // Deliberately generic: never reveal whether the code or the PIN was wrong.
+    childMessage(e&&e.code==='auth/too-many-requests'?t('too_many'):t('child_login_fail'));
+  }
+  $('childPin').value='';$('studentEnter').disabled=false;
 };
+['childCode','childPin'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('studentEnter').click()}));
 function openLessonForTask(t_){
   const key=(t_.category||t_.title||'').toLowerCase();
   const map=[['alphabet','alphabet'],['abc','alphabet'],['urdu','urdu'],['number','numbers'],['color','colors'],['animal','animals'],['fruit','fruits'],['vegetable','vegetables'],['shape','shapes'],['day','days'],['body','body'],['vehicle','vehicles'],['word','words'],['math','math'],['writing','writing'],['game','quiz'],['quiz','quiz']];
@@ -1708,36 +1742,86 @@ function watchStudentTasks(){
   },e=>console.error(e));
   stopStudentDoc=db.collection('children').doc(activeChild.id).onSnapshot(doc=>{
     if(doc.exists){const d=doc.data();lastStats={p:d.points||0,c:d.completedTasks||0};childLive={points:lastStats.p,completed:lastStats.c};$('studentStats').textContent=t('stats',lastStats);renderRewards()}
-  });
+  },e=>console.error(e));
 }
 async function submitCompletion(taskId,taskTitle){
   try{
-    // Students can create requests but cannot read the admin-only requests collection.
+    // Children can only CREATE a pending request for themselves; they cannot read or change requests (enforced by rules).
     await db.collection('completionRequests').add({studentId:activeChild.id,studentName:activeChild.name,taskId,taskTitle,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     alert(t('req_sent'));
   }catch(e){alert(t('req_fail')+e.message)}
 }
 $('studentLogout').onclick=async()=>{
   stopListeners();activeChild=null;lastStats=null;lastTasks=null;childLive={points:null,completed:null};
-  try{localStorage.removeItem(CHILD_SESSION_KEY)}catch(e){}   // so the next person on this device is not logged in as this child
   $('reopenStudentTasks').hidden=true;
   try{await auth.signOut()}catch(e){console.error(e)}
-  showPortal();await loadChildNames();
+  showPortal();
 };
 $('reopenStudentTasks').onclick=()=>{$('studentPanel').hidden=false;$('reopenStudentTasks').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};
 $('hideStudentTasks').onclick=()=>{$('studentPanel').hidden=true;$('reopenStudentTasks').hidden=false};
 
 /* ---------- Admin ---------- */
+function openAdmin(){
+  $('portal').hidden=true;$('learningApp').hidden=false;$('adminPanel').hidden=false;$('studentPanel').hidden=true;
+  document.body.classList.add('in-app');startAdminDashboard();
+}
 $('adminEnter').onclick=async()=>{
   const email=$('adminEmail').value.trim(),password=$('adminPassword').value;
   if(!fbReady){portalMessage(t('no_firebase'));return}
-  try{await auth.signInWithEmailAndPassword(email,password);$('portal').hidden=true;$('learningApp').hidden=false;$('adminPanel').hidden=false;$('studentPanel').hidden=true;document.body.classList.add('in-app');startAdminDashboard()}
-  catch(e){portalMessage(t('login_fail')+e.message)}
+  try{
+    await persistReady.catch(()=>{});
+    const cred=await auth.signInWithEmailAndPassword(email,password);
+    if(isChildUser(cred.user)||!(await isAdminUser(cred.user))){try{await auth.signOut()}catch(e){}portalMessage(t('not_admin'));return}
+    openAdmin();
+  }catch(e){portalMessage(t('login_fail')+(e&&e.code?e.code:''))}
+  $('adminPassword').value='';
 };
-let adminData={children:[],tasks:[],requests:[]};
+function showCreds(name,code,pin){
+  const box=$('adminCreds');box.hidden=false;box.textContent='';
+  const h=document.createElement('b');h.textContent=t('creds_title',{name});
+  const l1=document.createElement('div');l1.textContent=t('creds_code')+' '+code;
+  const l2=document.createElement('div');l2.textContent=t('creds_pin')+' '+pin;
+  const n=document.createElement('p');n.textContent=t('creds_note');
+  const b=document.createElement('button');b.type='button';b.className='portal-small';b.textContent=t('creds_hide');b.onclick=()=>{box.hidden=true;box.textContent=''};
+  [h,l1,l2,n,b].forEach(x=>box.appendChild(x));
+  box.scrollIntoView({block:'center'});
+}
+let secondaryApp=null;
+function secondaryAuth(){if(!secondaryApp)secondaryApp=firebase.initializeApp(firebaseConfig,'child-creator');return secondaryApp.auth()}
+/* Creates a Firebase Auth account for a child on a SECOND app instance (so the admin stays signed in),
+   then writes children/{uid}. The PIN is shown to the admin once and is never stored by this site. */
+async function adminCreateLogin(name,carry){
+  const sa=secondaryAuth();const pin=genPin();let code=null,cred=null;
+  for(let i=0;i<6&&!cred;i++){
+    code=genCode();
+    try{cred=await sa.createUserWithEmailAndPassword(childEmail(code),pin)}catch(e){if(!e||e.code!=='auth/email-already-in-use')throw e}
+  }
+  if(!cred)throw new Error('Could not create a unique code, please try again.');
+  const uid=cred.user.uid;try{await sa.signOut()}catch(e){}
+  await db.collection('children').doc(uid).set(Object.assign({points:0,completedTasks:0,active:true},carry||{},{name,code}));
+  return{uid,code,pin};
+}
+async function issueLogin(child){
+  try{
+    const res=await adminCreateLogin(child.name,{points:child.points||0,completedTasks:child.completedTasks||0,previousId:child.id});
+    await db.collection('children').doc(child.id).update({active:false,replacedBy:res.uid});
+    showCreds(child.name,res.code,res.pin);
+  }catch(e){alert(t('op_fail')+e.message)}
+}
+async function setChildActive(child,active){try{await db.collection('children').doc(child.id).update({active})}catch(e){alert(t('op_fail')+e.message)}}
 function renderAdmin(){
   const c=$('adminChildren');c.innerHTML='';
-  adminData.children.forEach(x=>{const el=document.createElement('div');el.className='portal-task';el.innerHTML='<b>'+esc(t('admin_child_row',{name:'@@N@@',p:x.points||0,c:x.completedTasks||0})).replace('@@N@@','<bdi>'+esc(x.name)+'</bdi>')+'</b>';c.appendChild(el)});
+  adminData.children.forEach(x=>{
+    const el=document.createElement('div');el.className='portal-task';
+    const row=esc(t('admin_child_row',{name:'@@N@@',p:x.points||0,c:x.completedTasks||0})).replace('@@N@@','<bdi>'+esc(x.name)+'</bdi>');
+    const legacy=!x.code;
+    el.innerHTML='<b>'+row+'</b><p>'+(legacy?esc(t('admin_no_login')):esc(t('creds_code'))+' <bdi>'+esc(x.code)+'</bdi>')+' · '+esc(x.active===false?t('admin_inactive'):t('admin_active'))+'</p>'
+      +(x.active===false&&legacy?'':'<button class="portal-small" data-issue="1">'+esc(legacy?t('admin_create_login'):t('admin_reset_login'))+'</button>')
+      +(legacy?'':'<button class="portal-small" data-toggle="1">'+esc(x.active===false?t('admin_activate'):t('admin_deactivate'))+'</button>');
+    const iss=el.querySelector('[data-issue]');if(iss)iss.onclick=()=>{if(legacy||confirm(t('confirm_reset')))issueLogin(x)};
+    const tg=el.querySelector('[data-toggle]');if(tg)tg.onclick=()=>setChildActive(x,x.active===false);
+    c.appendChild(el);
+  });
   const tk=$('adminTasks');tk.innerHTML='';
   adminData.tasks.forEach(x=>{const el=document.createElement('div');el.className='portal-task';el.innerHTML=`<b>${esc(x.title)}</b> · ${esc(x.category||'')} · ⭐ ${x.points||0} · ${esc(x.active===false?t('admin_inactive'):t('admin_active'))}`;tk.appendChild(el)});
   $('pendingCount').textContent=adminData.requests.length;const rq=$('adminRequests');rq.innerHTML='';
@@ -1751,9 +1835,9 @@ function renderAdmin(){
 }
 function startAdminDashboard(){
   stopListeners();
-  stopChildren=db.collection('children').onSnapshot(s=>{adminData.children=[];s.forEach(d=>adminData.children.push(d.data()));renderAdmin()});
-  stopTasks=db.collection('tasks').onSnapshot(s=>{adminData.tasks=[];s.forEach(d=>adminData.tasks.push(d.data()));renderAdmin()});
-  stopRequests=db.collection('completionRequests').where('status','==','pending').onSnapshot(s=>{adminData.requests=[];s.forEach(d=>adminData.requests.push({id:d.id,x:d.data()}));renderAdmin()});
+  stopChildren=db.collection('children').onSnapshot(s=>{adminData.children=[];s.forEach(d=>adminData.children.push(Object.assign({id:d.id},d.data())));renderAdmin()},e=>console.error(e));
+  stopTasks=db.collection('tasks').onSnapshot(s=>{adminData.tasks=[];s.forEach(d=>adminData.tasks.push(d.data()));renderAdmin()},e=>console.error(e));
+  stopRequests=db.collection('completionRequests').where('status','==','pending').onSnapshot(s=>{adminData.requests=[];s.forEach(d=>adminData.requests.push({id:d.id,x:d.data()}));renderAdmin()},e=>console.error(e));
 }
 async function reviewRequest(requestId,approve){
   try{
@@ -1776,8 +1860,10 @@ async function reviewRequest(requestId,approve){
 }
 $('addChild').onclick=async()=>{
   const name=$('newChildName').value.trim();if(!name)return alert(t('need_child'));
-  try{await db.collection('children').add({name,points:0,active:true,completedTasks:0});$('newChildName').value=''}
-  catch(e){alert(e.message)}
+  $('addChild').disabled=true;
+  try{const r=await adminCreateLogin(name);$('newChildName').value='';showCreds(name,r.code,r.pin)}
+  catch(e){alert(t('op_fail')+e.message)}
+  $('addChild').disabled=false;
 };
 $('addTask').onclick=async()=>{
   const title=$('newTaskTitle').value.trim(),category=$('newTaskCategory').value.trim(),description=$('newTaskDescription').value.trim(),points=Math.max(1,Number($('newTaskPoints').value||10));
@@ -1785,23 +1871,21 @@ $('addTask').onclick=async()=>{
   try{await db.collection('tasks').add({title,category,description,points,active:true});$('newTaskTitle').value='';$('newTaskCategory').value='';$('newTaskDescription').value=''}
   catch(e){alert(e.message)}
 };
-$('adminLogout').onclick=async()=>{stopListeners();try{await auth.signOut()}catch(e){console.error(e)}$('adminPanel').hidden=true;showPortal();await loadChildNames()};
+$('adminLogout').onclick=async()=>{stopListeners();try{await auth.signOut()}catch(e){console.error(e)}$('adminPanel').hidden=true;showPortal()};
 
-onLang(()=>{renderNames();renderWelcome();renderStudentTasks();renderAdmin()});
+onLang(()=>{renderWelcome();renderStudentTasks();renderAdmin()});
 
+/* ---------- Restore a session after reload (session-only persistence) ---------- */
 if(fbReady){
-  loadChildNames().then(async()=>{
-    let savedChildId=null;try{savedChildId=localStorage.getItem(CHILD_SESSION_KEY)}catch(e){}
-    if(savedChildId&&auth.currentUser&&auth.currentUser.isAnonymous){
-      await enterChild(savedChildId,true);
-    }else if(savedChildId&&!auth.currentUser){
-      auth.onAuthStateChanged(async user=>{
-        let cur=null;try{cur=localStorage.getItem(CHILD_SESSION_KEY)}catch(e){}
-        if(user&&user.isAnonymous&&cur===savedChildId&&!activeChild){await enterChild(savedChildId,true)}
-      });
-    }
+  let routed=false;
+  auth.onAuthStateChanged(async user=>{
+    if(routed)return;routed=true;                 // only the initial restore; explicit logins are handled by their buttons
+    if(!user){showPortal();return}
+    if(isChildUser(user)){if(!(await enterChild(user.uid,true))){try{await auth.signOut()}catch(e){}showPortal()}}
+    else if(await isAdminUser(user)){openAdmin()}
+    else{try{await auth.signOut()}catch(e){}showPortal()}   // e.g. a leftover anonymous session from the old version
   });
-}else{loadChildNames()}
+}else{childMessage(t('no_firebase'))}
 
 /* ================= Virtual pet (logic carried over; saved locally per child) ================= */
 const petKinds={panda:{emoji:'🐼'},bunny:{emoji:'🐰'},dino:{emoji:'🦖'}};
