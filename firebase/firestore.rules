@@ -1,0 +1,62 @@
+rules_version = '2';
+// Little Stars Learning — Firestore security rules (PROPOSED; not deployed by GitHub Pages).
+// Apply these yourself in Firebase console -> Firestore Database -> Rules, or with `firebase deploy --only firestore:rules`.
+// Principle: default deny. Anonymous visitors can do NOTHING. Children can only see their own record.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Signed in with email/password (children and admins). Anonymous users are NOT signed in for these purposes.
+    function signedIn() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    // An admin is a password user that has a document admins/{uid}. That document can only be created in the Firebase console.
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function myChild() {
+      return get(/databases/$(database)/documents/children/$(request.auth.uid)).data;
+    }
+    function isActiveChild() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/children/$(request.auth.uid))
+        && myChild().active == true;
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;   // lets the page confirm "am I an admin?"
+      allow write: if false;                                  // only via the Firebase console
+    }
+
+    match /children/{childId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == childId);  // a child sees ONLY their own record
+      allow create, update, delete: if isAdmin();                               // children can never change points/name
+    }
+
+    match /tasks/{taskId} {
+      allow read: if isAdmin() || isActiveChild();
+      allow write: if isAdmin();
+    }
+
+    match /completionRequests/{requestId} {
+      // A child may only CREATE a pending request for themselves, using their own recorded name.
+      allow create: if isActiveChild()
+        && request.resource.data.keys().hasOnly(['studentId','studentName','taskId','taskTitle','status','createdAt'])
+        && request.resource.data.keys().hasAll(['studentId','studentName','taskId','taskTitle','status','createdAt'])
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.studentName == myChild().name
+        && request.resource.data.status == 'pending'
+        && request.resource.data.taskId is string && request.resource.data.taskId.size() < 100
+        && request.resource.data.taskTitle is string && request.resource.data.taskTitle.size() < 200
+        && request.resource.data.createdAt == request.time;
+      allow read, update: if isAdmin();   // children cannot read, change or delete requests
+      allow delete: if false;
+    }
+
+    match /rewardLog/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Everything else is denied by default.
+  }
+}
